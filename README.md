@@ -8,7 +8,7 @@ kOS-ConsoleOS is a Linux-based gaming experience with a console-style shell and 
 
 ## Initial scope
 
-- Select reference hardware and a supported Linux base.
+- Qualify the proposed AM5 / Ryzen 7 8700G / Radeon 780M reference desktop and select a supported Linux base.
 - Build a controller-first shell prototype.
 - Define Gaming Mode and optional KDE Desktop Mode.
 - Implement controller profiles and device configuration.
@@ -22,7 +22,7 @@ Do not promise that all PC games, anti-cheat systems, launchers, peripherals, or
 
 ## Current status
 
-**Pre-alpha / target-selection phase.** No installable console image or universal game compatibility is currently claimed.
+**Pre-alpha / hardware qualification phase.** The proposed baseline is an AM5 desktop with Ryzen 7 8700G / Radeon 780M, 32 GB dual-channel DDR5, and 1 TB NVMe; it has not been acquired or qualified. No installable console image or universal game compatibility is currently claimed.
 
 ## Shared foundations
 
