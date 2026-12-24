@@ -94,16 +94,25 @@ test("Guide remains within the visible viewport", async ({ page }) => {
   expect(rect.y + rect.height).toBeLessThanOrEqual(viewport.height + 1);
 });
 
-test("Blades keyboard navigation and all five panels work", async ({ page }) => {
+test("Blades dashboard is immersive and all five panels work", async ({ page }) => {
   await page.getByRole("button", { name: "Dashboard Studio" }).click();
   await page.locator('[data-dashboard-choice="blades"]').click();
   await page.getByRole("button", { name: "Use this dashboard" }).click();
+  await expect(page.locator(".blades-ui")).toBeVisible();
+  await expect(page.locator(".app-topbar")).toBeHidden();
+  await expect(page.locator(".sidebar")).toBeHidden();
+  await expect(page.locator(".blades-guide")).toBeVisible();
   const tabs = page.locator(".blade-tab");
   await expect(tabs).toHaveCount(5);
   await page.locator('[data-blade="games"]').focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('[data-blade="media"]')).toHaveAttribute("aria-selected", "true");
   await expect(page.locator('[data-blade-panel="media"]')).toBeVisible();
+  await page.keyboard.press("Enter");
+  await page.locator('[data-blade="system"]').click();
+  await expect(page.locator('[data-blade-panel="system"]')).toBeVisible();
+  await page.locator(".blades-guide").click();
+  await expect(page.locator("#guideBackdrop")).toHaveClass(/open/);
 });
 
 test("friends can be added and removed safely", async ({ page }) => {
@@ -169,4 +178,21 @@ test("all theme and dashboard combinations have a visible layout and background"
   }, {themes,dashboards});
   expect(results).toHaveLength(100);
   expect(results.filter(x=>!x.visible || !x.backgroundOK || !x.widthOK)).toEqual([]);
+});
+
+
+test("Blades dashboard stays within small screens with a scrollable blade rail", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 740 });
+  await page.getByRole("button", { name: "Dashboard Studio" }).click();
+  await page.locator('[data-dashboard-choice="blades"]').click();
+  await page.getByRole("button", { name: "Use this dashboard" }).click();
+  const dimensions = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth,
+    railClient: document.querySelector(".blades-tabs").clientWidth,
+    railScroll: document.querySelector(".blades-tabs").scrollWidth
+  }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+  expect(dimensions.railScroll).toBeGreaterThan(dimensions.railClient);
+  await expect(page.locator('[data-blade="system"]')).toBeAttached();
 });
