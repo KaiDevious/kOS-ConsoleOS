@@ -461,10 +461,17 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
     $('#closeGuide').focus();
   }
   function closeGuide(){
+    // Clear the native :target fallback before hiding the overlay.
+    // Otherwise #guideBackdrop:target { display:flex!important } keeps it visible.
+    if(location.hash==='#guideBackdrop'){
+      history.replaceState(null,'',location.pathname+location.search);
+    }
     backdrop.classList.remove('open');
+    backdrop.style.removeProperty('z-index');
     backdrop.style.display='none';
     document.body.style.overflow='';
-    $('#guideBtn').focus();
+    const trigger=$('#guideBtn');
+    if(trigger&&typeof trigger.focus==='function')trigger.focus();
   }
   function guideCard(title,desc,action){return '<button class="guide-card" data-guide-action="'+action+'"><strong>'+title+'</strong><small>'+desc+'</small></button>'}
   function renderGuide(tab=guideTab){
