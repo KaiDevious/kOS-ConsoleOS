@@ -40,7 +40,12 @@ test("accent and wallpaper selections update and persist", async ({ page }) => {
 test("all ten dashboards apply, render and survive reload", async ({ page }) => {
   const choices = ["blades","nxe","modern","xbox17","series","ps3","ps4","ps5","switch","custom"];
   for (const dashboard of choices) {
-    await page.getByRole("button", { name: "Dashboard Studio" }).click();
+    if (await page.locator("body").getAttribute("data-dashboard") === "blades") {
+      await page.locator('[data-blade="system"]').click();
+      await page.locator('[data-blade-panel="system"] [data-action="studio"]').click();
+    } else {
+      await page.getByRole("button", { name: "Dashboard Studio" }).click();
+    }
     await page.locator('[data-dashboard-choice="' + dashboard + '"]').click();
     await page.getByRole("button", { name: "Use this dashboard" }).click();
     await expect(page.locator("body")).toHaveAttribute("data-dashboard", dashboard);
@@ -101,7 +106,7 @@ test("Blades dashboard recreates five vertical blades with one expanded content 
   await expect(page.locator(".blades-ui")).toBeVisible();
   await expect(page.locator(".app-topbar")).toBeHidden();
   await expect(page.locator(".sidebar")).toBeHidden();
-  await expect(page.locator(".blades-guide")).toBeHidden();
+  await expect(page.locator(".blades-guide")).toBeVisible();
   const tabs=page.locator(".blade-spine");
   await expect(tabs).toHaveCount(5);
   await expect(page.locator(".blade-column.active")).toHaveAttribute("data-blade-column","games");
@@ -182,7 +187,7 @@ test("all theme and dashboard combinations have a visible layout and background"
 });
 
 
-test("Blades dashboard stays within small screens with a scrollable blade rail", async ({ page }) => {
+test("Blades dashboard stays within small screens and keeps all five spines visible", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 740 });
   await page.getByRole("button", { name: "Dashboard Studio" }).click();
   await page.locator('[data-dashboard-choice="blades"]').click();
@@ -190,10 +195,10 @@ test("Blades dashboard stays within small screens with a scrollable blade rail",
   const dimensions = await page.evaluate(() => ({
     client: document.documentElement.clientWidth,
     scroll: document.documentElement.scrollWidth,
-    railClient: document.querySelector(".blades-tabs").clientWidth,
-    railScroll: document.querySelector(".blades-tabs").scrollWidth
+    stageClient: document.querySelector(".blades-stage").clientWidth,
+    stageScroll: document.querySelector(".blades-stage").scrollWidth
   }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
-  expect(dimensions.railScroll).toBeGreaterThan(dimensions.railClient);
-  await expect(page.locator('[data-blade="system"]')).toBeAttached();
+  expect(dimensions.stageScroll).toBeLessThanOrEqual(dimensions.stageClient + 1);
+  await expect(page.locator(".blade-spine")).toHaveCount(5);
 });
