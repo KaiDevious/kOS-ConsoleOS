@@ -53,3 +53,6 @@ The current proposed baseline is an AM5 desktop with Ryzen 7 8700G / Radeon 780M
 ## License
 
 GPL-3.0-or-later for original covered project code. Upstream Linux, KDE, drivers, game runtimes, and third-party components retain their own licenses.
+## Blades dashboard reference
+
+The independently authored browser Blades view is informed by the feature design of [DashX360 by ZivvoZ](https://github.com/ZivvoZ/dashx360). No DashX360 source files or original Xbox assets are bundled. See [the port notes](docs/dashx360-port-notes.md) for attribution, licensing boundaries, and implementation details.
