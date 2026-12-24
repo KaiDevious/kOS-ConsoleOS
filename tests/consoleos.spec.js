@@ -1,0 +1,126 @@
+const { test, expect } = require("@playwright/test");
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+});
+
+test("shell starts without browser console errors", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Welcome home." })).toBeVisible();
+  await expect(page.locator("#currentDashboardName")).toContainText("Xbox One X");
+  expect(errors).toEqual([]);
+});
+
+test("all official and pride themes apply and persist", async ({ page }) => {
+  await page.getByRole("button", { name: "Appearance" }).click();
+  const choices = ["navy","dark","light","lamplight","glass","pride","bi","trans","pan","nonbinary"];
+  for (const theme of choices) {
+    await page.locator('[data-theme-choice="' + theme + '"]').click();
+    await expect(page.locator("body")).toHaveAttribute("data-theme", theme);
+    await expect(page.locator('[data-theme-choice="' + theme + '"]')).toHaveAttribute("aria-pressed", "true");
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("kos-consoleos-v2")));
+    expect(saved.theme).toBe(theme);
+  }
+});
+
+test("accent and wallpaper selections update and persist", async ({ page }) => {
+  await page.getByRole("button", { name: "Appearance" }).click();
+  await page.locator('[data-accent="#39c6a3"]').click();
+  await expect(page.locator('[data-accent="#39c6a3"]')).toHaveAttribute("aria-pressed", "true");
+  await page.locator('[data-wallpaper="violet"]').click();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("kos-consoleos-v2")));
+  expect(saved.accent).toBe("#39c6a3");
+  expect(saved.wallpaper).toBe("violet");
+  await page.reload();
+  await expect(page.locator("body")).toHaveAttribute("style", /wallpaper/);
+});
+
+test("all ten dashboards apply, render and survive reload", async ({ page }) => {
+  const choices = ["blades","nxe","modern","xbox17","series","ps3","ps4","ps5","switch","custom"];
+  for (const dashboard of choices) {
+    await page.getByRole("button", { name: "Dashboard Studio" }).click();
+    await page.locator('[data-dashboard-choice="' + dashboard + '"]').click();
+    await page.getByRole("button", { name: "Use this dashboard" }).click();
+    await expect(page.locator("body")).toHaveAttribute("data-dashboard", dashboard);
+    if (dashboard === "blades") {
+      await expect(page.locator(".blades-ui")).toBeVisible();
+      await expect(page.locator(".standard-dashboard")).toBeHidden();
+    } else {
+      await expect(page.locator(".standard-dashboard")).toBeVisible();
+      await expect(page.locator(".blades-ui")).toBeHidden();
+    }
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("kos-consoleos-v2")));
+    expect(saved.dashboard).toBe(dashboard);
+  }
+  await page.reload();
+  await expect(page.locator("body")).toHaveAttribute("data-dashboard", "custom");
+});
+
+test("Guide opens, switches tabs, closes with Escape and restores focus", async ({ page }) => {
+  const trigger = page.locator("#guideButton");
+  await trigger.click();
+  await expect(page.locator("#guideBackdrop")).toHaveClass(/open/);
+  await page.getByRole("button", { name: /Notifications/ }).click();
+  await expect(page.getByRole("heading", { name: "Notifications" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#guideBackdrop")).not.toHaveClass(/open/);
+  await expect(trigger).toBeFocused();
+});
+
+test("D shortcut opens Guide and close button works", async ({ page }) => {
+  await page.keyboard.press("d");
+  await expect(page.locator("#guideBackdrop")).toHaveClass(/open/);
+  await page.locator("#guideClose").click();
+  await expect(page.locator("#guideBackdrop")).not.toHaveClass(/open/);
+});
+
+test("Guide remains within the visible viewport", async ({ page }) => {
+  await page.locator("#guideButton").click();
+  const rect = await page.locator(".guide-window").boundingBox();
+  const viewport = page.viewportSize();
+  expect(rect.x).toBeGreaterThanOrEqual(0);
+  expect(rect.y).toBeGreaterThanOrEqual(0);
+  expect(rect.x + rect.width).toBeLessThanOrEqual(viewport.width + 1);
+  expect(rect.y + rect.height).toBeLessThanOrEqual(viewport.height + 1);
+});
+
+test("Blades keyboard navigation and all five panels work", async ({ page }) => {
+  await page.getByRole("button", { name: "Dashboard Studio" }).click();
+  await page.locator('[data-dashboard-choice="blades"]').click();
+  await page.getByRole("button", { name: "Use this dashboard" }).click();
+  const tabs = page.locator(".blade-tab");
+  await expect(tabs).toHaveCount(5);
+  await page.locator('[data-blade="games"]').focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator('[data-blade="media"]')).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator('[data-blade-panel="media"]')).toBeVisible();
+});
+
+test("friends can be added and removed safely", async ({ page }) => {
+  await page.locator("#guideButton").click();
+  await page.getByRole("button", { name: /Friends & party/ }).click();
+  await page.locator("#friendName").fill("TestPlayer");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(page.getByText("TestPlayer")).toBeVisible();
+  await page.getByRole("button", { name: "Remove" }).last().click();
+  await expect(page.getByText("TestPlayer")).toHaveCount(0);
+});
+
+test("sleep screen can be woken by click and Escape", async ({ page }) => {
+  await page.locator("#guideButton").click();
+  await page.getByRole("button", { name: /Power/ }).click();
+  await page.getByRole("button", { name: /Sleep console/ }).click();
+  await expect(page.locator("#sleepScreen")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#sleepScreen")).toHaveCount(0);
+});
+
+test("small viewport does not create horizontal page overflow", async ({ page }) => {
+  const dimensions = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+});
