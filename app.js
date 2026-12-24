@@ -86,10 +86,10 @@
     document.body.style.setProperty("--accent-strong", prefs.accent);
     document.body.style.setProperty("--accent-contrast", contrastFor(prefs.accent));
     const wall = {
-      aurora:"radial-gradient(ellipse at 78% 12%,#164d83 0,transparent 42%),linear-gradient(135deg,#06152b,#081d39 55%,#10294c)",
-      horizon:"linear-gradient(130deg,#06152b,#0c3c69 55%,#1b6a91)",
-      violet:"radial-gradient(ellipse at 75% 20%,#633e94,transparent 42%),linear-gradient(130deg,#11142e,#24204a)",
-      solid:"linear-gradient(135deg,#06152b,#0a1b33)"
+      aurora:"radial-gradient(ellipse at 78% 12%,color-mix(in srgb,var(--accent) 28%,transparent) 0,transparent 42%),linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--bg-elevated) 82%,var(--accent) 18%))",
+      horizon:"linear-gradient(130deg,var(--bg),color-mix(in srgb,var(--bg-elevated) 70%,var(--accent) 30%),var(--bg-elevated))",
+      violet:"radial-gradient(ellipse at 75% 20%,#633e94,transparent 42%),linear-gradient(130deg,var(--bg),var(--bg-elevated))",
+      solid:"linear-gradient(135deg,var(--bg),var(--bg-elevated))"
     };
     if (prefs.wallpaper === "theme") document.body.style.removeProperty("--wallpaper");
     else document.body.style.setProperty("--wallpaper",wall[prefs.wallpaper]);
