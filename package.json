@@ -1,0 +1,12 @@
+{
+  "name": "kos-consoleos-preview",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Browser preview and automated UI tests for kOS ConsoleOS",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0"
+  }
+}
