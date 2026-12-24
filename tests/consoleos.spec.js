@@ -94,21 +94,22 @@ test("Guide remains within the visible viewport", async ({ page }) => {
   expect(rect.y + rect.height).toBeLessThanOrEqual(viewport.height + 1);
 });
 
-test("Blades dashboard is immersive and all five panels work", async ({ page }) => {
+test("Blades dashboard recreates five vertical blades with one expanded content panel", async ({ page }) => {
   await page.getByRole("button", { name: "Dashboard Studio" }).click();
   await page.locator('[data-dashboard-choice="blades"]').click();
   await page.getByRole("button", { name: "Use this dashboard" }).click();
   await expect(page.locator(".blades-ui")).toBeVisible();
   await expect(page.locator(".app-topbar")).toBeHidden();
   await expect(page.locator(".sidebar")).toBeHidden();
-  await expect(page.locator(".blades-guide")).toBeVisible();
-  const tabs = page.locator(".blade-tab");
+  await expect(page.locator(".blades-guide")).toBeHidden();
+  const tabs=page.locator(".blade-spine");
   await expect(tabs).toHaveCount(5);
+  await expect(page.locator(".blade-column.active")).toHaveAttribute("data-blade-column","games");
   await page.locator('[data-blade="games"]').focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.locator('[data-blade="media"]')).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator('[data-blade="media"]')).toHaveAttribute("aria-selected","true");
   await expect(page.locator('[data-blade-panel="media"]')).toBeVisible();
-  await page.keyboard.press("Enter");
+  await expect(page.locator(".blade-column.active")).toHaveAttribute("data-blade-column","media");
   await page.locator('[data-blade="system"]').click();
   await expect(page.locator('[data-blade-panel="system"]')).toBeVisible();
   await page.locator(".blades-guide").click();
