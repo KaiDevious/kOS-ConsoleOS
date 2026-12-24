@@ -552,21 +552,6 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
   document.addEventListener('click',e=>{
     if(e.target.closest&&e.target.closest('#guideBtn')){e.preventDefault();openGuide();}
   });
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&backdrop.classList.contains('open')){closeGuide();return}
-    if((e.key==='F1'||(e.key.toLowerCase()==='g'&&e.altKey))&&!backdrop.classList.contains('open')){e.preventDefault();openGuide()}
-  });
-  $('.guide-item').forEach(b=>b.addEventListener('click',()=>renderGuide(b.dataset.guide)));
-  backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGuide()});
-  updateGuideCount();
-  const guideButton=$('#guideBtn');
-  guideButton.onclick=()=>openGuide();
-  // Delegated fallback for browsers that mishandle direct button listeners.
-  document.addEventListener('click',e=>{
-    if(e.target.closest&&e.target.closest('#guideBtn')){e.preventDefault();openGuide();}
-  });
-  // Keyboard shortcut: accept both modern key values and legacy key codes.
-  // Listen at document capture so it works regardless of which dashboard control has focus.
   function handleConsoleShortcut(e){
     const target=e.target;
     const editing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
@@ -577,13 +562,12 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
       e.stopImmediatePropagation();
       if(!backdrop.classList.contains('open'))openGuide();
     }
+    if(e.key==='Escape'&&backdrop.classList.contains('open')){e.preventDefault();closeGuide();}
+    if(e.key==='F1'&&!backdrop.classList.contains('open')){e.preventDefault();openGuide();}
   }
   document.addEventListener('keydown',handleConsoleShortcut,true);
-  $('#closeGuide').addEventListener('click',closeGuide);
   $$('.guide-item').forEach(b=>b.addEventListener('click',()=>renderGuide(b.dataset.guide)));
-  backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGuide()});
-
-  document.addEventListener('keydown',e=>{const typing=e.target&&(e.target.matches('input,textarea,select')||e.target.isContentEditable);if(document.body.dataset.dashboard==='blades'&&$('#homePage').style.display!=='none'&&!backdrop.classList.contains('open')){const i=bladeOrder.indexOf(activeBlade);if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){e.preventDefault();selectBlade(bladeOrder[(i+bladeOrder.length-1)%bladeOrder.length],true);return}if(e.key==='ArrowRight'){e.preventDefault();selectBlade(bladeOrder[(i+1)%bladeOrder.length],true);return}if(e.key==='Enter'||e.key===' '){const first=$('[data-blade-panel="'+activeBlade+'"] button');if(first){e.preventDefault();first.focus();first.click();return}}}if(e.key==='Escape'){if(backdrop.classList.contains('open'))closeGuide();else page('home')}if((e.key==='F1'||(e.key==='g'&&e.altKey))&&!backdrop.classList.contains('open')){e.preventDefault();openGuide()}});
+  updateGuideCount();
   function tick(){const d=new Date();$('#clock').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
   tick();setInterval(tick,30000);apply();
 })();
