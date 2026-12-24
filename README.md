@@ -1,35 +1,53 @@
 # kOS-ConsoleOS
 
-The controller-first gaming environment in the kOS Everywhere ecosystem.
+A modular kOS gaming environment with a console-inspired shell and an optional full desktop mode.
+
+## Try the first shell prototype
+
+[**Launch the browser preview**](https://htmlpreview.github.io/?https://raw.githubusercontent.com/KaiDevious/kOS-ConsoleOS/feature/consoleos-shell-prototype/index.html)
+
+The prototype is a single self-contained HTML file. It runs in a modern browser and does not require an install, build step, or external libraries. It is an interactive UI prototype—not a native operating system, game launcher, store, or online service.
+
+### Prototype controls
+
+- Use the left navigation to switch between Home, Library, Discover, Dashboards, and Personalize.
+- Open **Dashboards** to switch between kOS Modern, NXE-inspired, PS-style, and My Dashboard previews.
+- Open **Personalize** to change the theme, accent color, background, and density.
+- Settings are saved locally in your browser using local storage.
+- Keyboard navigation works with Tab / Shift+Tab and Enter; mouse interaction is supported.
 
 ## Product direction
 
-kOS-ConsoleOS is a Linux-based gaming experience with a console-style shell and an optional desktop mode. The interface prioritizes controller navigation, game launching, updates, audio/device settings, and suspend/resume where supported.
+The shell is keyboard-and-mouse-first while retaining full controller support as a core design goal. The visual direction combines the spacious feel of Xbox One with the card-and-content presentation of PS5, using kOS navy blue as the default identity.
 
-## Initial scope
+Custom dashboards, community layouts, backgrounds, theme packs, and shell components should be modular and independently replaceable. Official kOS theme families and ecosystem integration will be aligned with the shared design system where appropriate.
 
-- Qualify the proposed AM5 / Ryzen 7 8700G / Radeon 780M reference desktop and select a supported Linux base.
-- Build a controller-first shell prototype.
-- Define Gaming Mode and optional KDE Desktop Mode.
-- Implement controller profiles and device configuration.
-- Integrate game library discovery and supported launchers.
-- Plan update, rollback, storage, and recovery behavior.
-- Integrate kOS-Core and kOS-Connect for supported device and save synchronization.
+## Initial development milestones
+
+1. Build the runnable browser shell prototype.
+2. Add switchable dashboard layouts and a dashboard customization system.
+3. Add themes, pride themes, accent colors, and background selection.
+4. Define a modular extension format for dashboards, themes, and shell components.
+5. Begin the native Linux shell foundation, hardware support, and Gaming/Desktop modes.
+
+## Native OS direction
+
+The eventual platform is a Linux-based gaming environment with a console-style shell and optional desktop mode. Hardware qualification, driver support, game compatibility, update/rollback, storage, and recovery must be validated before an installable image is advertised.
 
 ## Compatibility caveat
 
 Do not promise that all PC games, anti-cheat systems, launchers, peripherals, or suspend/resume configurations will work. Compatibility depends on hardware, drivers, runtime, game licensing, and vendor support.
 
-## Current status
+## Reference hardware proposal
 
-**Pre-alpha / hardware qualification phase.** The proposed baseline is an AM5 desktop with Ryzen 7 8700G / Radeon 780M, 32 GB dual-channel DDR5, and 1 TB NVMe; it has not been acquired or qualified. No installable console image or universal game compatibility is currently claimed.
+The current proposed baseline is an AM5 desktop with Ryzen 7 8700G / Radeon 780M, 32 GB dual-channel DDR5, and 1 TB NVMe. It has not been acquired or qualified.
 
 ## Shared foundations
 
 - [kOS-Core](https://github.com/KaiDevious/kOS-Core)
 - [kOS-Connect](https://github.com/KaiDevious/kOS-Connect)
 - [kOS-Design](https://github.com/KaiDevious/kOS-Design)
-- [kOS Desktop](https://github.com/KaiDevious/kOS)
+- [kOS Desktop](https://github.com/KaiDevious/kOS) (read-only reference; no changes made)
 
 ## License
 
