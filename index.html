@@ -331,6 +331,26 @@ body[data-dashboard="custom"] .xbox-dashboard{min-height:calc(100vh - 190px)}
 }
 </style>
 
+
+<style>
+/* Keep the Guide overlay anchored to the visible viewport, not document scroll. */
+#guideBackdrop.open{
+ position:fixed!important;inset:0!important;width:100vw;height:100vh;height:100dvh;
+ box-sizing:border-box;z-index:3000!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:12px!important;margin:0!important;overflow-y:auto;overscroll-behavior:contain
+}
+#guideBackdrop .guide-panel{
+ position:relative;box-sizing:border-box;margin:0 auto!important;
+ max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+ overflow-y:auto;flex:0 1 auto
+}
+@media(max-height:520px){
+ #guideBackdrop.open{align-items:flex-start!important}
+ #guideBackdrop .guide-panel{max-height:calc(100dvh - 16px)}
+}
+</style>
+
 </head>
 <body>
   <header class="topbar">
