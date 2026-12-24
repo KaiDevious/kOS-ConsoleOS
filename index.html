@@ -335,6 +335,7 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
 
   <div class="guide-backdrop" id="guideBackdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
     <div class="guide-panel">
+      <button id="guideExitTop" type="button" aria-label="Close console menu" title="Close menu" style="position:absolute;top:8px;right:10px;z-index:5;min-width:44px;min-height:44px;background:#16395d;border:1px solid #6b91b5;border-radius:4px;font-size:22px;font-weight:800">×</button>
       <nav class="guide-side" aria-label="Console menu">
         <div class="guide-brand">kOS CONSOLE MENU</div>
         <button class="guide-item active" data-guide="overview">⌂ &nbsp; Overview</button>
@@ -538,6 +539,7 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
     if(e.target.id==='guideAddFriend'){e.preventDefault();const input=$('#guideFriendName'),name=input.value.trim();if(name&&!guideFriends.some(f=>f.toLowerCase()===name.toLowerCase())){guideFriends.push(name);saveGuideState();renderGuide('friends');toast(name+' added locally')}else toast('Enter a new display name')}
   });
   $('#closeGuide').addEventListener('click',e=>{e.preventDefault();closeGuide()});
+  $('#guideExitTop').addEventListener('click',e=>{e.preventDefault();closeGuide()});
   backdrop.addEventListener('click',e=>{
     if(e.target===backdrop){closeGuide();return}
     const action=e.target.closest('[data-guide-action]');
