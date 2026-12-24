@@ -114,13 +114,13 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
     .guide-friend i{display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:50%;background:#48cf8b}
     .guide-add-friend{grid-column:1/-1;display:flex;gap:8px}.guide-add-friend input{flex:1;min-width:0;padding:10px;background:#071a30;color:#fff;border:1px solid #315578}
     .guide-sleep-screen{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;overflow:hidden;background:#000;color:#fff;text-align:center;isolation:isolate}
-    .sleep-content{position:relative;z-index:2;width:min(90vw,520px);padding:30px;display:flex;flex-direction:column;align-items:center}
+    .sleep-content{position:relative;z-index:10;width:min(90vw,520px);padding:30px;display:flex;flex-direction:column;align-items:center}
     .sleep-mark{width:86px;height:86px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#8bc5ff,#2676c4);color:#06152b;font-size:58px;font-weight:950;box-shadow:0 0 45px #318ce866;opacity:0;transform:scale(.72);animation:sleepLogoIn .65s cubic-bezier(.2,.8,.2,1) 1.62s forwards}
     .sleep-title{margin:24px 0 0;font-size:clamp(23px,4vw,34px);letter-spacing:.22em;text-transform:uppercase;opacity:0;transform:translateY(10px);animation:sleepTextIn .9s ease 2.25s forwards}
     .guide-sleep-screen p{color:#a9c2da;line-height:1.6;opacity:0;animation:sleepTextIn .8s ease 2.65s forwards}
     .guide-sleep-screen button{margin-top:18px;padding:12px 24px;background:#174b7b;color:#fff;border:1px solid #4d83b3;opacity:0;animation:sleepTextIn .7s ease 3.05s forwards}
-    .sleep-crt-line{position:absolute;z-index:4;left:0;right:0;top:50%;height:3px;background:#eaf7ff;box-shadow:0 0 22px 8px #8bc5ff;transform:scaleY(1);transform-origin:center;animation:crtPowerOff .78s ease-in forwards}
-    .sleep-crt-flash{position:absolute;z-index:3;inset:0;background:#dceeff;opacity:0;animation:crtFlash .18s linear .72s forwards}
+    .sleep-crt-line{position:absolute;z-index:4;pointer-events:none;left:0;right:0;top:50%;height:3px;background:#eaf7ff;box-shadow:0 0 22px 8px #8bc5ff;transform:scaleY(1);transform-origin:center;animation:crtPowerOff .78s ease-in forwards}
+    .sleep-crt-flash{position:absolute;z-index:3;pointer-events:none;inset:0;background:#dceeff;opacity:0;animation:crtFlash .18s linear .72s forwards}
     .sleep-glitch{position:absolute;z-index:5;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#a9d9ff30 6px 8px),linear-gradient(90deg,transparent 0 18%,#60baff66 19% 21%,transparent 22% 68%,#fff7 69% 70%,transparent 71%);mix-blend-mode:screen;animation:sleepGlitch .72s steps(2,end) .92s forwards}
     .sleep-glitch:before,.sleep-glitch:after{content:"";position:absolute;left:-5%;width:110%;height:13%;background:#75caff66;transform:skewY(-3deg);animation:sleepTear .19s steps(2,end) 1s 3}
     .sleep-glitch:after{top:65%;background:#fff5;animation-delay:1.12s}
@@ -557,7 +557,14 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
       screen.className='guide-sleep-screen';
       screen.innerHTML='<div class="sleep-crt-line" aria-hidden="true"></div><div class="sleep-crt-flash" aria-hidden="true"></div><div class="sleep-glitch" aria-hidden="true"></div><div class="sleep-content"><div class="sleep-mark" aria-label="kOS logo">k</div><h2 class="sleep-title">kOS ConsoleOS</h2><p>This is a simulated sleep state. Your browser session is still running.</p><button id="guideWake" type="button">Wake console</button></div>';
       document.body.appendChild(screen);
-      $('#guideWake').addEventListener('click',()=>screen.remove());
+      const wake=$('#guideWake');
+      const wakeConsole=()=>{if(screen&&screen.isConnected)screen.remove();};
+      wake.addEventListener('click',wakeConsole);
+      // Keep a keyboard escape hatch while the simulated sleep overlay is active.
+      screen.addEventListener('keydown',e=>{
+        if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();wakeConsole();}
+      });
+      wake.focus();
     }
   }
   document.addEventListener('change',e=>{
