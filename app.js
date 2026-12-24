@@ -82,9 +82,9 @@
     document.body.dataset.theme = prefs.theme;
     document.body.dataset.dashboard = prefs.dashboard;
     document.body.dataset.density = prefs.density;
-    document.documentElement.style.setProperty("--accent", prefs.accent);
-    document.documentElement.style.setProperty("--accent-strong", prefs.accent);
-    document.documentElement.style.setProperty("--accent-contrast", contrastFor(prefs.accent));
+    document.body.style.setProperty("--accent", prefs.accent);
+    document.body.style.setProperty("--accent-strong", prefs.accent);
+    document.body.style.setProperty("--accent-contrast", contrastFor(prefs.accent));
     const wall = {
       aurora:"radial-gradient(ellipse at 78% 12%,#164d83 0,transparent 42%),linear-gradient(135deg,#06152b,#081d39 55%,#10294c)",
       horizon:"linear-gradient(130deg,#06152b,#0c3c69 55%,#1b6a91)",
