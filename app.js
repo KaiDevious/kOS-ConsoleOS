@@ -100,7 +100,8 @@
     $("#densitySelect").value = prefs.density;
     $("#currentThemeName").textContent = themeLabels[prefs.theme];
     $("#currentDashboardName").textContent = dashboardLabels[prefs.dashboard];
-    $("#previewThemeName").textContent = themeLabels[prefs.theme];
+    $("#preferencePreviewTitle").textContent = themeLabels[prefs.theme];
+    $("#settingsThemeName").textContent = themeLabels[prefs.theme];
     $("#previewDashboardName").textContent = dashboardLabels[draftDashboard];
     $("#personalizeDashboardName").textContent = dashboardLabels[prefs.dashboard];
     if (persist) safeWrite(STORAGE_KEY,prefs);
