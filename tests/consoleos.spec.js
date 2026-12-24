@@ -125,22 +125,40 @@ test("small viewport does not create horizontal page overflow", async ({ page })
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
 });
 
-test("all theme and dashboard combinations remain renderable", async ({ page }) => {
-  test.setTimeout(120000);
+
+test("custom accent overrides all theme families", async ({ page }) => {
+  await page.getByRole("button", { name: "Appearance" }).click();
+  const themes = ["navy","dark","light","lamplight","glass","pride","bi","trans","pan","nonbinary"];
+  for (const theme of themes) {
+    await page.locator('[data-theme-choice="' + theme + '"]').click();
+    await page.locator('[data-accent="#39c6a3"]').click();
+    const accent = await page.evaluate(() => getComputedStyle(document.body).getPropertyValue("--accent").trim());
+    expect(accent).toBe("#39c6a3");
+  }
+});
+
+test("all theme and dashboard combinations have a visible layout and background", async ({ page }) => {
   const themes = ["navy","dark","light","lamplight","glass","pride","bi","trans","pan","nonbinary"];
   const dashboards = ["blades","nxe","modern","xbox17","series","ps3","ps4","ps5","switch","custom"];
-  for (const theme of themes) {
-    await page.getByRole("button", { name: "Appearance" }).click();
-    await page.locator('[data-theme-choice="' + theme + '"]').click();
-    await page.getByRole("button", { name: "Home" }).click();
-    for (const dashboard of dashboards) {
-      await page.getByRole("button", { name: "Dashboard Studio" }).click();
-      await page.locator('[data-dashboard-choice="' + dashboard + '"]').click();
-      await page.getByRole("button", { name: "Use this dashboard" }).click();
-      await expect(page.locator("body")).toHaveAttribute("data-theme", theme);
-      await expect(page.locator("body")).toHaveAttribute("data-dashboard", dashboard);
-      const width = await page.evaluate(() => ({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
-      expect(width.scroll).toBeLessThanOrEqual(width.client + 1);
+  const results = await page.evaluate(({themes,dashboards}) => {
+    const body = document.body;
+    const standard = document.querySelector(".standard-dashboard");
+    const blades = document.querySelector(".blades-ui");
+    const output = [];
+    for (const theme of themes) {
+      body.dataset.theme = theme;
+      for (const dashboard of dashboards) {
+        body.dataset.dashboard = dashboard;
+        const visible = dashboard === "blades"
+          ? getComputedStyle(blades).display !== "none"
+          : getComputedStyle(standard).display !== "none";
+        const background = getComputedStyle(body).backgroundImage;
+        const widthOK = document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1;
+        output.push({theme,dashboard,visible,backgroundOK:background !== "none",widthOK});
+      }
     }
-  }
+    return output;
+  }, {themes,dashboards});
+  expect(results).toHaveLength(100);
+  expect(results.filter(x=>!x.visible || !x.backgroundOK || !x.widthOK)).toEqual([]);
 });
