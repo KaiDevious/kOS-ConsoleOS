@@ -11,7 +11,8 @@ The prototype is a single self-contained HTML file. It runs in a modern browser 
 ### Prototype controls
 
 - Use the left navigation to switch between Home, Library, Discover, Dashboards, and Personalize.
-- Open **Dashboards** to switch between kOS Modern, NXE-inspired, PS-style, and My Dashboard previews.
+- Open **Dashboards** to switch between Xbox 360 Blades, NXE, Xbox One, later Xbox, PlayStation, Switch, and custom dashboard previews.
+- The Blades option now has five interactive category blades, keyboard navigation, category panels, and a Blades-styled ConsoleOS Guide.
 - Open **Personalize** to change the theme, accent color, background, and density.
 - Settings are saved locally in your browser using local storage.
 - Keyboard navigation works with Tab / Shift+Tab and Enter; mouse interaction is supported.
