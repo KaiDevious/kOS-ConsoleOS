@@ -238,8 +238,6 @@ body[data-dashboard="custom"] .xbox-tile{min-height:120px}
 main{max-width:1600px;margin:0 auto;padding:26px clamp(18px,3vw,48px);min-width:0}
 .topbar{z-index:31}
 .top-actions #guideBtn{display:inline-block;text-decoration:none;color:inherit;font-weight:900;letter-spacing:.08em;border:1px solid #4778a6;background:#12385d;padding:10px 18px}
-#guideBackdrop:target{display:flex!important;z-index:1000}
-#guideBackdrop:target .guide-panel{animation:menuDrop .2s ease-out}
 .guide-backdrop{align-items:flex-start!important;padding-top:0;background:rgba(0,7,18,.42);backdrop-filter:blur(5px)}
 .guide-backdrop.open{display:flex}
 .guide-panel{width:min(1120px,calc(100vw - 32px));margin:68px auto 0;grid-template-columns:230px minmax(0,1fr);max-height:calc(100vh - 84px);border:1px solid #47749e;box-shadow:0 22px 70px #000b;animation:menuDrop .2s ease-out}
@@ -268,11 +266,76 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
 @media(max-width:600px){.guide-panel{width:100%;margin:58px 0 0;max-height:calc(100vh - 58px)}.guide-main{padding:17px}.guide-cards{grid-template-columns:1fr}.guide-side{padding:12px 7px}}
 </style>
 
+
+<style>
+/* Full-screen console presentation shared by every dashboard generation. */
+html,body{width:100%;min-height:100%;margin:0;overflow-x:hidden}
+body[data-dashboard] .topbar{position:fixed;inset:0 0 auto;height:0;min-height:0;padding:0;background:transparent;border:0;box-shadow:none;pointer-events:none;z-index:1500}
+body[data-dashboard] .topbar .brand,
+body[data-dashboard] .topbar .status,
+body[data-dashboard] .topbar #profileBtn{display:none!important}
+body[data-dashboard] .top-actions{position:static;pointer-events:none}
+body[data-dashboard] #guideBtn{
+ position:fixed;top:12px;right:14px;z-index:1600;pointer-events:auto;
+ min-width:0;padding:6px 10px;border-radius:5px;
+ border:1px solid #8bb4d477;background:#09223bbd;color:#eaf6ff;
+ font-size:9px;line-height:1.2;font-weight:800;letter-spacing:.12em;
+ box-shadow:0 3px 14px #00101e66;backdrop-filter:blur(12px);
+ opacity:.78;transition:opacity .18s,background .18s,transform .18s
+}
+body[data-dashboard] #guideBtn:hover,
+body[data-dashboard] #guideBtn:focus-visible{opacity:1;background:#17466bcc;transform:translateY(-1px);outline:2px solid #9bd4ff}
+body[data-dashboard] .layout{display:block;width:100%;max-width:none;min-height:100vh;margin:0;padding:0}
+body[data-dashboard] .layout>aside{display:none!important}
+body[data-dashboard] main{width:100%;max-width:none;min-height:100vh;margin:0;padding:0}
+body[data-dashboard] footer{display:none!important}
+body[data-dashboard] #homePage{box-sizing:border-box;width:100%;min-height:100vh;margin:0;padding:clamp(20px,3vh,38px) clamp(14px,3vw,48px) 28px}
+body[data-dashboard] .xbox-home-head{padding-right:95px;margin-bottom:clamp(12px,2vh,24px)}
+body[data-dashboard] .xbox-dashboard{min-height:calc(100vh - 205px);height:calc(100vh - 205px);max-height:none;gap:clamp(10px,1.5vw,22px)}
+body[data-dashboard] .xbox-feature{height:100%;min-height:0}
+body[data-dashboard] .xbox-right{min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1.2vh,14px)}
+body[data-dashboard] .xbox-tile-grid{flex:1;grid-auto-rows:minmax(75px,1fr);min-height:0}
+body[data-dashboard] .xbox-wide-tile-row{flex:0 0 auto}
+body[data-dashboard] .xbox-section-head{margin-top:clamp(10px,1.5vh,18px)}
+body[data-dashboard="blades"] #homePage{padding:0}
+body[data-dashboard="blades"] .blades-dashboard{
+ box-sizing:border-box;display:flex;flex-direction:column;width:100%;height:100vh;min-height:100vh;
+ margin:0;padding:clamp(14px,2.5vh,28px) clamp(12px,2.5vw,36px);
+ border:0;border-radius:0;box-shadow:inset 0 0 100px #05122288
+}
+body[data-dashboard="blades"] .blades-hint{margin:clamp(12px,2vh,22px) 0 8px}
+body[data-dashboard="blades"] .blades-rail{flex:1;min-height:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+body[data-dashboard="blades"] .blades-stage{flex:0 0 auto;min-height:clamp(165px,25vh,260px)}
+body[data-dashboard="blades"] .blades-bottomline{margin-top:auto;padding-top:12px}
+body[data-dashboard="blades"] .blades-guide-trigger{display:none!important}
+body[data-dashboard="nxe"] .xbox-dashboard,
+body[data-dashboard="modern"] .xbox-dashboard,
+body[data-dashboard="xbox17"] .xbox-dashboard,
+body[data-dashboard="series"] .xbox-dashboard{height:calc(100vh - 210px);min-height:0}
+body[data-dashboard="ps3"] .xbox-dashboard,
+body[data-dashboard="ps4"] .xbox-dashboard,
+body[data-dashboard="ps5"] .xbox-dashboard,
+body[data-dashboard="switch"] .xbox-dashboard,
+body[data-dashboard="custom"] .xbox-dashboard{min-height:calc(100vh - 190px)}
+@media(max-width:900px){
+ body[data-dashboard] #homePage{padding:16px 12px 24px}
+ body[data-dashboard] .xbox-dashboard{height:auto;min-height:calc(100vh - 175px)}
+ body[data-dashboard="blades"] .blades-dashboard{padding:12px 8px}
+ body[data-dashboard="blades"] .blades-rail{min-height:0}
+}
+@media(max-width:600px){
+ body[data-dashboard] #guideBtn{top:8px;right:8px;padding:6px 8px;font-size:8px}
+ body[data-dashboard] .xbox-home-head{padding-right:75px}
+ body[data-dashboard="blades"] .blades-rail{min-height:42vh}
+ body[data-dashboard="blades"] .blades-stage{min-height:190px}
+}
+</style>
+
 </head>
 <body>
   <header class="topbar">
     <div class="brand"><div class="mark">k</div><div>kOS <small>CONSOLEOS PREVIEW</small></div></div>
-    <div class="top-actions"><span class="status">● SYSTEM ONLINE · PRE-ALPHA</span><a id="guideBtn" href="#guideBackdrop" aria-label="Open console menu" aria-keyshortcuts="D">D&nbsp; MENU</a><button id="profileBtn" aria-label="Profile">◉ Profile</button></div>
+    <div class="top-actions"><span class="status">● SYSTEM ONLINE · PRE-ALPHA</span><button id="guideBtn" type="button" aria-label="Open console menu" aria-keyshortcuts="D">D&nbsp; MENU</button><button id="profileBtn" aria-label="Profile">◉ Profile</button></div>
   </header>
   <div class="layout">
     <aside aria-label="Main navigation">
@@ -370,7 +433,7 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
           <button class="guide-card" data-guide-action="dashboard"><strong>Dashboard studio</strong><small>Switch console layouts</small></button>
           <button class="guide-card" data-guide-action="settings"><strong>Personalize</strong><small>Themes, accents and backgrounds</small></button>
         </div>
-        <div class="guide-footer"><span>Keyboard: Esc closes · Tab navigates · Enter selects</span><a class="guide-close" id="closeGuide" href="#" role="button">Close menu</a></div>
+        <div class="guide-footer"><span>Keyboard: Esc closes · Tab navigates · Enter selects</span><button class="guide-close" id="closeGuide" type="button">Close menu</button></div>
       </section>
     </div>
   </div>
@@ -458,14 +521,11 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
     backdrop.style.display='flex';
     backdrop.style.zIndex='1000';
     document.body.style.overflow='hidden';
-    $('#closeGuide').focus();
+    $('#guideExitTop').focus();
   }
   function closeGuide(){
     // Clear the native :target fallback before hiding the overlay.
     // Otherwise #guideBackdrop:target { display:flex!important } keeps it visible.
-    if(location.hash==='#guideBackdrop'){
-      history.replaceState(null,'',location.pathname+location.search);
-    }
     backdrop.classList.remove('open');
     backdrop.style.removeProperty('z-index');
     backdrop.style.display='none';
@@ -587,9 +647,6 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
   });
   const guideButton=$('#guideBtn');
   guideButton.onclick=()=>openGuide();
-  document.addEventListener('click',e=>{
-    if(e.target.closest&&e.target.closest('#guideBtn')){e.preventDefault();openGuide();}
-  });
   function handleConsoleShortcut(e){
     const target=e.target;
     const editing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
