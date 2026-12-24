@@ -320,11 +320,26 @@
     const order=["marketplace","xboxlive","games","media","system"];
     if (!order.includes(key)) return;
     activeBlade=key;
+    const activeIndex=order.indexOf(key);
     const stage=$("#bladesStage");
-    if(stage){stage.dataset.activeBlade=key;stage.style.gridTemplateColumns=order.map(item=>item===key?"minmax(0,1fr)":"var(--blade-closed)").join(" ");}
-    $(".blade-column").forEach(column=>column.classList.toggle("active",column.dataset.bladeColumn===key));
-    $(".blade-spine").forEach(b=>{const selected=b.dataset.blade===key;b.setAttribute("aria-selected",String(selected));if(selected&&focus)b.focus();});
-    $(".blade-content").forEach(p=>p.hidden=p.dataset.bladePanel!==key);
+    if(stage){
+      stage.dataset.activeBlade=key;
+      stage.style.gridTemplateColumns=order.map(item=>item===key?"minmax(0,1fr)":"var(--blade-closed)").join(" ");
+    }
+    $$(".blade-column").forEach(column=>{
+      const columnIndex=order.indexOf(column.dataset.bladeColumn);
+      column.classList.toggle("active",columnIndex===activeIndex);
+      column.classList.toggle("stacked-left",columnIndex<activeIndex);
+      column.classList.toggle("stacked-right",columnIndex>activeIndex);
+      column.classList.remove("stack-distance-1","stack-distance-2","stack-distance-3");
+      if(columnIndex!==activeIndex)column.classList.add("stack-distance-"+Math.min(Math.abs(columnIndex-activeIndex),3));
+    });
+    $$(".blade-spine").forEach(button=>{
+      const selected=button.dataset.blade===key;
+      button.setAttribute("aria-selected",String(selected));
+      if(selected&&focus)button.focus();
+    });
+    $$(".blade-content").forEach(panel=>panel.hidden=panel.dataset.bladePanel!==key);
   }
 
   $("#guideClose").addEventListener("click",closeGuide);
