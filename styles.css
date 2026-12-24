@@ -244,3 +244,9 @@ body[data-theme="nonbinary"]{--bg:#25213d;--bg-elevated:#36305a;--surface:#49407
 @media(max-width:540px){:root{--topbar:58px}.brand-copy small{font-size:8px}.brand-mark{width:34px;height:34px}.topbar-actions .profile-action{display:none}.dashboard-hero{min-height:160px;padding:17px}.dashboard-grid,body[data-dashboard="modern"] .dashboard-grid,body[data-dashboard="xbox17"] .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-tile{min-height:96px;padding:11px}.settings-grid{grid-template-columns:1fr}.theme-options{grid-template-columns:1fr}.wallpaper-options{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-backdrop{padding:6px}.guide-window{width:calc(100vw - 12px);max-height:calc(100dvh - 12px);min-height:0;grid-template-columns:108px minmax(0,1fr)}.guide-sidebar{padding:10px 6px}.guide-tab{padding:9px 6px;font-size:9px}.guide-main{padding:14px}.guide-main h2{font-size:19px}.guide-cards{grid-template-columns:1fr;padding-right:0}.guide-close{top:6px;right:6px;width:32px;height:32px}.blades-ui{padding:12px 8px}.blades-tabs{gap:3px}.blade-tab{min-height:120px;padding:8px 2px}.blade-tab strong{font-size:7px}.blades-panel{padding:14px}.blades-panel-grid{grid-template-columns:1fr}.app-footer{padding:14px;flex-direction:column}}
 @media(max-height:560px){.guide-window{min-height:0}.guide-sidebar{overflow:auto}.guide-main{max-height:calc(100dvh - 28px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Blades is a complete dashboard mode: remove the modern home chrome around it. */
+body[data-dashboard="blades"] #homeView>.page-heading,
+body[data-dashboard="blades"] #homeView>.section-heading,
+body[data-dashboard="blades"] #homeView>.dashboard-pins{display:none}
+body[data-dashboard="blades"] .blades-ui{min-height:min(650px,calc(100vh - var(--topbar) - 90px))}
