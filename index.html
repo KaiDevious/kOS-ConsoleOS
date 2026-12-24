@@ -177,7 +177,7 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
   }
   function page(name){$$('main>section').forEach(s=>s.classList.remove('open'));$('#homePage').style.display=name==='home'?'block':'none';if(name!=='home')$('#'+name+'Page').classList.add('open');$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
   $('.nav').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
-  $('[data-page]:not(.nav)').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+  $$('[data-page]:not(.nav)').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
   $$('[data-action]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.action==='library'?'library':'settings')));
   $$('[data-app]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.app+' · launch integration planned')));
   $('#themeSelect').addEventListener('change',e=>{prefs.theme=e.target.value;apply();toast('Theme applied')});
