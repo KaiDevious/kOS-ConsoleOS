@@ -62,7 +62,7 @@ test("Guide opens, switches tabs, closes with Escape and restores focus", async 
   const trigger = page.locator("#guideButton");
   await trigger.click();
   await expect(page.locator("#guideBackdrop")).toHaveClass(/open/);
-  await page.getByRole("button", { name: /Notifications/ }).click();
+  await page.locator('.guide-tab[data-guide-tab="notifications"]').click();
   await expect(page.getByRole("heading", { name: "Notifications" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("#guideBackdrop")).not.toHaveClass(/open/);
@@ -110,7 +110,7 @@ test("friends can be added and removed safely", async ({ page }) => {
 
 test("sleep screen can be woken by click and Escape", async ({ page }) => {
   await page.locator("#guideButton").click();
-  await page.getByRole("button", { name: /Power/ }).click();
+  await page.locator('.guide-tab[data-guide-tab="power"]').click();
   await page.getByRole("button", { name: /Sleep console/ }).click();
   await expect(page.locator("#sleepScreen")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -123,4 +123,23 @@ test("small viewport does not create horizontal page overflow", async ({ page })
     scroll: document.documentElement.scrollWidth
   }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+});
+
+test("all theme and dashboard combinations remain renderable", async ({ page }) => {
+  const themes = ["navy","dark","light","lamplight","glass","pride","bi","trans","pan","nonbinary"];
+  const dashboards = ["blades","nxe","modern","xbox17","series","ps3","ps4","ps5","switch","custom"];
+  for (const theme of themes) {
+    await page.getByRole("button", { name: "Appearance" }).click();
+    await page.locator('[data-theme-choice="' + theme + '"]').click();
+    await page.getByRole("button", { name: "Home" }).click();
+    for (const dashboard of dashboards) {
+      await page.getByRole("button", { name: "Dashboard Studio" }).click();
+      await page.locator('[data-dashboard-choice="' + dashboard + '"]').click();
+      await page.getByRole("button", { name: "Use this dashboard" }).click();
+      await expect(page.locator("body")).toHaveAttribute("data-theme", theme);
+      await expect(page.locator("body")).toHaveAttribute("data-dashboard", dashboard);
+      const width = await page.evaluate(() => ({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+      expect(width.scroll).toBeLessThanOrEqual(width.client + 1);
+    }
+  }
 });
