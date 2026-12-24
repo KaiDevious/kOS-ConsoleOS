@@ -101,7 +101,7 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
     .guide-card{min-height:95px;text-align:left;border-radius:3px;background:#102b49;padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
     .guide-card strong{font-size:14px}.guide-card small{font-size:11px;color:#a9c2da}
     .guide-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;color:#91aaca;font-size:11px}
-    .guide-close{background:#16395d;border-radius:2px}
+    .guide-close{display:inline-block;text-decoration:none;color:#fff;background:#16395d;border-radius:2px;padding:10px 14px;border:1px solid #315578;font:inherit}
     .menu-shortcut{font-size:11px;color:#9eb7d3;border:1px solid #315578;padding:6px 9px;border-radius:2px}
     .top-actions #guideBtn{border-radius:2px;background:#12385d}
     @media(max-width:600px){.guide-panel{width:100%;margin:0;max-height:100vh;grid-template-columns:125px minmax(0,1fr)}.guide-side{padding:12px 7px}.guide-item{font-size:11px;padding:11px 7px}.guide-main{padding:17px}.guide-cards{grid-template-columns:1fr}.guide-main h2{font-size:22px}}
@@ -208,7 +208,9 @@ body[data-dashboard="custom"] .xbox-tile{min-height:120px}
 .layout>aside{display:none!important}
 main{max-width:1600px;margin:0 auto;padding:26px clamp(18px,3vw,48px);min-width:0}
 .topbar{z-index:31}
-.top-actions #guideBtn{font-weight:900;letter-spacing:.08em;border:1px solid #4778a6;background:#12385d;padding:10px 18px}
+.top-actions #guideBtn{display:inline-block;text-decoration:none;color:inherit;font-weight:900;letter-spacing:.08em;border:1px solid #4778a6;background:#12385d;padding:10px 18px}
+#guideBackdrop:target{display:flex!important;z-index:1000}
+#guideBackdrop:target .guide-panel{animation:menuDrop .2s ease-out}
 .guide-backdrop{align-items:flex-start!important;padding-top:0;background:rgba(0,7,18,.42);backdrop-filter:blur(5px)}
 .guide-backdrop.open{display:flex}
 .guide-panel{width:min(1120px,calc(100vw - 32px));margin:68px auto 0;grid-template-columns:230px minmax(0,1fr);max-height:calc(100vh - 84px);border:1px solid #47749e;box-shadow:0 22px 70px #000b;animation:menuDrop .2s ease-out}
@@ -241,7 +243,7 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
 <body>
   <header class="topbar">
     <div class="brand"><div class="mark">k</div><div>kOS <small>CONSOLEOS PREVIEW</small></div></div>
-    <div class="top-actions"><span class="status">● SYSTEM ONLINE · PRE-ALPHA</span><button id="guideBtn" aria-label="Open console menu" aria-keyshortcuts="D">D&nbsp; MENU</button><button id="profileBtn" aria-label="Profile">◉ Profile</button></div>
+    <div class="top-actions"><span class="status">● SYSTEM ONLINE · PRE-ALPHA</span><a id="guideBtn" href="#guideBackdrop" aria-label="Open console menu" aria-keyshortcuts="D">D&nbsp; MENU</a><button id="profileBtn" aria-label="Profile">◉ Profile</button></div>
   </header>
   <div class="layout">
     <aside aria-label="Main navigation">
@@ -337,7 +339,7 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
           <button class="guide-card" data-guide-action="dashboard"><strong>Dashboard studio</strong><small>Switch console layouts</small></button>
           <button class="guide-card" data-guide-action="settings"><strong>Personalize</strong><small>Themes, accents and backgrounds</small></button>
         </div>
-        <div class="guide-footer"><span>Keyboard: Esc closes · Tab navigates · Enter selects</span><button class="guide-close" id="closeGuide">Close menu</button></div>
+        <div class="guide-footer"><span>Keyboard: Esc closes · Tab navigates · Enter selects</span><a class="guide-close" id="closeGuide" href="#" role="button">Close menu</a></div>
       </section>
     </div>
   </div>
