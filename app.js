@@ -320,12 +320,11 @@
     const order=["marketplace","xboxlive","games","media","system"];
     if (!order.includes(key)) return;
     activeBlade=key;
-    $$(".blade-tab").forEach(b=>{
-      const selected=b.dataset.blade===key;
-      b.setAttribute("aria-selected",String(selected));
-      if (selected && focus) b.focus();
-    });
-    $$(".blade-panel-content").forEach(p=>p.hidden=p.dataset.bladePanel!==key);
+    const stage=$("#bladesStage");
+    if(stage){stage.dataset.activeBlade=key;stage.style.gridTemplateColumns=order.map(item=>item===key?"minmax(0,1fr)":"var(--blade-closed)").join(" ");}
+    $(".blade-column").forEach(column=>column.classList.toggle("active",column.dataset.bladeColumn===key));
+    $(".blade-spine").forEach(b=>{const selected=b.dataset.blade===key;b.setAttribute("aria-selected",String(selected));if(selected&&focus)b.focus();});
+    $(".blade-content").forEach(p=>p.hidden=p.dataset.bladePanel!==key);
   }
 
   $("#guideClose").addEventListener("click",closeGuide);
