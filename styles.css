@@ -404,3 +404,93 @@ body[data-dashboard="blades"] .blades-ui:before{content:"";position:absolute;ins
 .blade-column.stacked-right.stack-distance-3 .blade-spine{background-image:url("https://raw.githubusercontent.com/ALHROOBIX/Blades-2005-Theme-for-Xenia-Dashboard/main/Source/Blade-2005/assets/images/blades/blades-size1-right-NF.png")}
 .blade-column.active .blade-spine{background-image:url("https://raw.githubusercontent.com/ALHROOBIX/Blades-2005-Theme-for-Xenia-Dashboard/main/Source/Blade-2005/assets/images/blades/blades-size4-header.png");background-size:100% 100%;background-repeat:no-repeat;background-color:transparent}
 .blade-column.stacked-left .blade-spine strong,.blade-column.stacked-right .blade-spine strong,.blade-column.active .blade-spine strong{color:#152b34;text-shadow:0 1px 0 #ffffff99}
+
+/* Classic Blades palette: emerald glass, bright green highlights and cool silver panels. */
+body[data-dashboard="blades"] .blades-ui{
+  color:#f7fff8;
+  background:
+    radial-gradient(ellipse at 50% 18%,#8bd59a 0%,#397d4b 38%,#174b31 72%,#0a2c20 100%);
+}
+body[data-dashboard="blades"] .blades-ui:before{
+  opacity:.3;
+  background:
+    repeating-linear-gradient(0deg,#fff0 0 3px,#eaffed18 4px,#fff0 5px),
+    radial-gradient(ellipse at 50% 8%,#effff0aa,transparent 58%);
+}
+body[data-dashboard="blades"] .blades-topbar{
+  background:linear-gradient(180deg,#073b25ed,#145b35d9 72%,#145b3500);
+}
+body[data-dashboard="blades"] .blades-xbox-mark{
+  border-color:#e4ffe8;
+  background:radial-gradient(circle at 32% 24%,#f5fff5,#75d58b 48%,#087536 76%,#064321);
+  color:#07552b;
+  text-shadow:0 1px 0 #ffffff99;
+}
+body[data-dashboard="blades"] .blades-console-wordmark small,
+body[data-dashboard="blades"] .blades-user small{color:#d9f8df}
+body[data-dashboard="blades"] .blades-gamerpic{
+  border-color:#e4ffe8;
+  background:linear-gradient(145deg,#a8e9b2,#1b713c);
+}
+body[data-dashboard="blades"] .blades-guide{
+  border-color:#d9ffe188;
+  background:linear-gradient(#ffffff38,#d8ffe018);
+}
+body[data-dashboard="blades"] .guide-orb{
+  background:linear-gradient(#f8fff8,#a7e5b2);
+  color:#176135;
+}
+body[data-dashboard="blades"] .blades-stage:before{opacity:.22}
+body[data-dashboard="blades"] .blade-column[data-blade-column="marketplace"]{--blade-color:#8b9b49}
+body[data-dashboard="blades"] .blade-column[data-blade-column="xboxlive"]{--blade-color:#278b4a}
+body[data-dashboard="blades"] .blade-column[data-blade-column="games"]{--blade-color:#08783d}
+body[data-dashboard="blades"] .blade-column[data-blade-column="media"]{--blade-color:#397c55}
+body[data-dashboard="blades"] .blade-column[data-blade-column="system"]{--blade-color:#547a68}
+body[data-dashboard="blades"] .blade-content{
+  background:linear-gradient(105deg,#e5f1e7 0%,#fbfdfb 28%,#dcebe0 100%);
+  color:#203d2a;
+  box-shadow:inset 0 0 35px #527b5a30;
+}
+body[data-dashboard="blades"] .blade-content-heading{
+  background:linear-gradient(180deg,#ffffff,#dceadd);
+  border-bottom-color:#a9c4ad;
+  color:#285337;
+}
+body[data-dashboard="blades"] .blade-content-heading small{color:#688873}
+body[data-dashboard="blades"] .blade-content-inner h2,
+body[data-dashboard="blades"] .blade-row strong,
+body[data-dashboard="blades"] .blade-feature strong{color:#285337}
+body[data-dashboard="blades"] .blade-content-inner>p{color:#66816d}
+body[data-dashboard="blades"] .blade-row,
+body[data-dashboard="blades"] .blade-feature{
+  border-color:#b8cdbb;
+  background:linear-gradient(180deg,#ffffff,#e8f2e9);
+  color:#285337;
+}
+body[data-dashboard="blades"] .blade-row:hover,
+body[data-dashboard="blades"] .blade-feature:hover,
+body[data-dashboard="blades"] .blade-row:focus-visible,
+body[data-dashboard="blades"] .blade-feature:focus-visible{
+  border-color:#68a978;
+  background:linear-gradient(180deg,#ffffff,#d9efdd);
+  outline-color:#65a978;
+}
+body[data-dashboard="blades"] .blade-row-icon,
+body[data-dashboard="blades"] .blade-row-icon.orange,
+body[data-dashboard="blades"] .blade-row-icon.green,
+body[data-dashboard="blades"] .blade-row-icon.blue,
+body[data-dashboard="blades"] .blade-row-icon.purple,
+body[data-dashboard="blades"] .blade-row-icon.slate{
+  background:linear-gradient(145deg,#49a965,#126537);
+  color:#fff;
+}
+body[data-dashboard="blades"] .feature-disc{
+  border-color:#c9e2ce;
+  background:radial-gradient(circle at 35% 25%,#fff,#a8d9b0 65%,#43875a);
+  color:#24623b;
+}
+body[data-dashboard="blades"] .blades-footer{
+  background:linear-gradient(0deg,#073b25ed,#145b3588);
+  color:#f0fff2;
+}
+body[data-dashboard="blades"] .blades-footer-hint{color:#d1f0d7}
