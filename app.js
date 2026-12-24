@@ -9,7 +9,7 @@
   const themes = ["navy", "dark", "light", "lamplight", "glass", "pride", "bi", "trans", "pan", "nonbinary"];
   const dashboards = ["blades", "nxe", "modern", "xbox17", "series", "ps3", "ps4", "ps5", "switch", "custom"];
   const dashboardLabels = {
-    blades: "Xbox 360 Blades", nxe: "Xbox 360 NXE", modern: "Xbox One 2013–15",
+    blades: "Classic Blades", nxe: "New Experience", modern: "Xbox One 2013–15",
     xbox17: "Xbox One X · 2017+", series: "Xbox Series X|S", ps3: "PlayStation 3 XMB",
     ps4: "PlayStation 4", ps5: "PlayStation 5", switch: "Nintendo Switch HOME", custom: "Custom dashboard"
   };
@@ -126,7 +126,7 @@
   }
   const dashboardDescriptions = {
     blades:"Five overlapping-style category blades with a dedicated category panel and Guide shortcut.",
-    nxe:"A green, block-based Xbox 360 New Xbox Experience-inspired layout.",
+    nxe:"A green, block-based tile dashboard with a clean, connected home layout.",
     modern:"The original Xbox One-era composition: featured content, tile grid and pinned shortcuts.",
     xbox17:"A Fluent-era Xbox One X home with a featured area, compact content tiles and pins.",
     series:"A personalized feed with a large feature panel and grouped quick-launch tiles.",
