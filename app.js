@@ -91,8 +91,8 @@
       violet:"radial-gradient(ellipse at 75% 20%,#633e94,transparent 42%),linear-gradient(130deg,#11142e,#24204a)",
       solid:"linear-gradient(135deg,#06152b,#0a1b33)"
     };
-    if (prefs.wallpaper === "theme") document.documentElement.style.removeProperty("--wallpaper");
-    else document.documentElement.style.setProperty("--wallpaper",wall[prefs.wallpaper]);
+    if (prefs.wallpaper === "theme") document.body.style.removeProperty("--wallpaper");
+    else document.body.style.setProperty("--wallpaper",wall[prefs.wallpaper]);
     $$("[data-theme-choice]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeChoice===prefs.theme)));
     $$("[data-accent]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.accent===prefs.accent)));
     $$("[data-wallpaper]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.wallpaper===prefs.wallpaper)));
@@ -102,6 +102,7 @@
     $("#currentDashboardName").textContent = dashboardLabels[prefs.dashboard];
     $("#previewThemeName").textContent = themeLabels[prefs.theme];
     $("#previewDashboardName").textContent = dashboardLabels[draftDashboard];
+    $("#personalizeDashboardName").textContent = dashboardLabels[prefs.dashboard];
     if (persist) safeWrite(STORAGE_KEY,prefs);
   }
 
@@ -115,7 +116,7 @@
     });
     if (name === "studio") renderStudioSelection();
     if (name === "personalize") renderPreferencePreview();
-    window.scrollTo({top:0,behavior:"instant"});
+    window.scrollTo(0,0);
   }
   function renderStudioSelection() {
     $$("[data-dashboard-choice]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.dashboardChoice===draftDashboard)));
@@ -269,7 +270,7 @@
   // Global navigation uses event delegation so dynamically rendered controls work too.
   document.addEventListener("click",event=>{
     const viewButton=event.target.closest("[data-view]");
-    if (viewButton) { showView(viewButton.dataset.view);return; }
+    if (viewButton) { if(viewButton.tagName==="A")event.preventDefault();showView(viewButton.dataset.view);return; }
     const actionButton=event.target.closest("[data-action]");
     if (actionButton) {
       const action=actionButton.dataset.action;
@@ -324,7 +325,7 @@
 
   $("#guideClose").addEventListener("click",closeGuide);
   backdrop.addEventListener("click",event=>{if(event.target===backdrop)closeGuide();});
-  $("#guideButton").addEventListener("click",()=>openGuide());
+  
   $("#densitySelect").addEventListener("change",event=>{prefs.density=event.target.value==="compact"?"compact":"comfortable";applyPrefs();});
   $("#applyDashboard").addEventListener("click",applyDashboard);
   $("#resetPreferences").addEventListener("click",()=>{prefs={...defaults};draftDashboard=prefs.dashboard;applyPrefs();renderPreferencePreview();toast("Preferences reset");});
