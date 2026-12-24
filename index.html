@@ -201,11 +201,47 @@ body[data-dashboard="custom"] .xbox-tile{min-height:120px}
 }
 </style>
 
+
+<style>
+/* One X-era shell: content-first home with the D-key menu as the navigation hub. */
+.layout{display:block;max-width:none;padding:0 0 76px}
+.layout>aside{display:none!important}
+main{max-width:1600px;margin:0 auto;padding:26px clamp(18px,3vw,48px);min-width:0}
+.topbar{z-index:31}
+.top-actions #guideBtn{font-weight:900;letter-spacing:.08em;border:1px solid #4778a6;background:#12385d;padding:10px 18px}
+.guide-backdrop{align-items:flex-start!important;padding-top:0;background:rgba(0,7,18,.42);backdrop-filter:blur(5px)}
+.guide-backdrop.open{display:flex}
+.guide-panel{width:min(1120px,calc(100vw - 32px));margin:68px auto 0;grid-template-columns:230px minmax(0,1fr);max-height:calc(100vh - 84px);border:1px solid #47749e;box-shadow:0 22px 70px #000b;animation:menuDrop .2s ease-out}
+@keyframes menuDrop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+.guide-side{padding:20px 14px}
+.guide-brand{font-size:12px}
+.guide-item{padding:14px 12px;font-size:13px}
+.guide-main{padding:26px 30px}
+.guide-main h2{font-size:28px}
+.guide-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.guide-card{min-height:105px;background:linear-gradient(135deg,#153d65,#0e2948);border:1px solid #2d557c;padding:17px}
+.guide-card:hover,.guide-card:focus-visible{background:linear-gradient(135deg,#1c5688,#12385d);outline:2px solid var(--accent)}
+.guide-card strong{font-size:15px}
+.guide-card small{font-size:12px}
+.guide-footer{border-top:1px solid #24466f;padding-top:16px}
+body[data-dashboard="xbox17"] .xbox-home-head h1{font-size:clamp(28px,3vw,38px);font-weight:300}
+body[data-dashboard="xbox17"] .xbox-dashboard{grid-template-columns:minmax(220px,.72fr) minmax(0,1.65fr);min-height:300px}
+body[data-dashboard="xbox17"] .xbox-feature{min-height:300px}
+body[data-dashboard="xbox17"] .xbox-feature-mark{font-size:130px}
+body[data-dashboard="xbox17"] .xbox-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:126px}
+body[data-dashboard="xbox17"] .xbox-tile{height:126px;min-height:0;padding:14px;background:#12385b}
+body[data-dashboard="xbox17"] .xbox-wide-tile-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-dashboard="xbox17"] .xbox-wide-tile{background:#0e2948}
+body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
+@media(max-width:900px){main{padding:20px 16px}.guide-panel{margin-top:62px;width:calc(100vw - 20px)}}
+@media(max-width:600px){.guide-panel{width:100%;margin:58px 0 0;max-height:calc(100vh - 58px)}.guide-main{padding:17px}.guide-cards{grid-template-columns:1fr}.guide-side{padding:12px 7px}}
+</style>
+
 </head>
 <body>
   <header class="topbar">
     <div class="brand"><div class="mark">k</div><div>kOS <small>CONSOLEOS PREVIEW</small></div></div>
-    <div class="top-actions"><span class="status">● SYSTEM ONLINE · PRE-ALPHA</span><button id="guideBtn" aria-label="Open console menu">☰ Menu</button><button id="profileBtn" aria-label="Profile">◉ Profile</button></div>
+    <div class="top-actions"><span class="status">● SYSTEM ONLINE · PRE-ALPHA</span><button id="guideBtn" aria-label="Open console menu" aria-keyshortcuts="D">D&nbsp; MENU</button><button id="profileBtn" aria-label="Profile">◉ Profile</button></div>
   </header>
   <div class="layout">
     <aside aria-label="Main navigation">
@@ -266,11 +302,11 @@ body[data-dashboard="custom"] .xbox-tile{min-height:120px}
       <section id="libraryPage" class="panel"><h2>Game library</h2><p>Your games will live here. This prototype uses sample entries; no games are installed or launched.</p><div class="tiles"><button class="tile" data-app="Game One"><span class="tile-icon">✦</span><span><strong>Game One</strong><small>Sample library item</small></span></button><button class="tile" data-app="Game Two"><span class="tile-icon">◈</span><span><strong>Game Two</strong><small>Sample library item</small></span></button><button class="tile" data-app="Add a game"><span class="tile-icon">＋</span><span><strong>Add a game</strong><small>Library integration planned</small></span></button></div></section>
       <section id="storePage" class="panel"><h2>Discover</h2><p>A future home for game discovery, community dashboards, themes and add-ons. No store connection is active in this prototype.</p><div class="chips"><span class="chip">Community dashboards</span><span class="chip">Themes</span><span class="chip">Backgrounds</span><span class="chip">Extensions</span></div></section>
       <section id="dashboardPage" class="panel"><h2>Dashboard studio</h2><p>Choose a console generation. Select a layout to preview it, then press Use this dashboard to apply it to Home.</p><div class="dashboard-groups">
-<h3>Xbox</h3><div class="dashboard-tabs"><button data-dashboard="blades">Xbox 360 Blades</button><button data-dashboard="nxe">Xbox 360 NXE</button><button data-dashboard="modern" class="active">Xbox One 2013–15</button><button data-dashboard="xbox17">Xbox One 2017+</button><button data-dashboard="series">Xbox Series X|S</button></div>
+<h3>Xbox</h3><div class="dashboard-tabs"><button data-dashboard="blades">Xbox 360 Blades</button><button data-dashboard="nxe">Xbox 360 NXE</button><button data-dashboard="modern">Xbox One 2013–15</button><button data-dashboard="xbox17" class="active">Xbox One X · 2017+</button><button data-dashboard="series">Xbox Series X|S</button></div>
 <h3>PlayStation</h3><div class="dashboard-tabs"><button data-dashboard="ps3">PS3 XMB</button><button data-dashboard="ps4">PS4</button><button data-dashboard="ps5">PS5</button></div>
 <h3>Nintendo</h3><div class="dashboard-tabs"><button data-dashboard="switch">Switch HOME</button></div>
 <h3>Custom</h3><div class="dashboard-tabs"><button data-dashboard="custom">My Dashboard</button></div></div>
-<div id="dashPreview" class="quick" aria-live="polite"><h3>Xbox One 2013–15</h3><p>Original Xbox One-era home: featured content, a tile grid and pinned items.</p></div>
+<div id="dashPreview" class="quick" aria-live="polite"><h3>Xbox One X · 2017+</h3><p>Fluent-era Xbox One X home with a compact tile grid, content ribbon and pinned items.</p></div>
 <div style="margin-top:16px"><button class="primary" id="applyDashboard">Use this dashboard</button></div></section>
       <section id="settingsPage" class="panel"><h2>Make it yours.</h2><p>Theme and accent choices apply immediately and are saved in this browser.</p><div class="settings-grid">
         <div class="setting"><label for="themeSelect">Theme</label><select id="themeSelect"><option value="navy">kOS Navy</option><option value="dark">Midnight</option><option value="light">Light</option><option value="pride">Pride Spectrum</option><option value="bi">Bisexual Pride</option><option value="trans">Trans Pride</option><option value="pan">Pan Pride</option><option value="nonbinary">Non-binary Pride</option></select></div>
@@ -323,9 +359,9 @@ body[data-dashboard="custom"] .xbox-tile{min-height:120px}
     nonbinary:{bg:'#25213d',panel:'#36305a',panel2:'#494071',text:'#fff',muted:'#d3c9e7',wall:'linear-gradient(135deg,#f4e34e 0%,#fff 28%,#9a58c9 60%,#28213e 100%)'}
   };
   const accents=['#4b9dff','#a78bfa','#39c6a3','#f0a34a','#f16f9b','#e45b65'];
-  let prefs={theme:'navy',accent:'#4b9dff',wall:'aurora',density:'comfortable',dashboard:'modern'};
+  let prefs={theme:'navy',accent:'#4b9dff',wall:'aurora',density:'comfortable',dashboard:'xbox17'};
   try{prefs={...prefs,...JSON.parse(localStorage.getItem('kos-console-prefs')||'{}')}}catch(e){}
-  const dashboardNames={blades:'Xbox 360 Blades',nxe:'Xbox 360 NXE',modern:'Xbox One 2013–15',xbox17:'Xbox One 2017+',series:'Xbox Series X|S',ps3:'PS3 XMB',ps4:'PS4',ps5:'PS5',switch:'Nintendo Switch HOME',custom:'My Dashboard'};
+  const dashboardNames={blades:'Xbox 360 Blades',nxe:'Xbox 360 NXE',modern:'Xbox One 2013–15',xbox17:'Xbox One X · 2017+',series:'Xbox Series X|S',ps3:'PS3 XMB',ps4:'PS4',ps5:'PS5',switch:'Nintendo Switch HOME',custom:'My Dashboard'};
   if(!dashboardNames[prefs.dashboard])prefs.dashboard='modern';
   const save=()=>{try{localStorage.setItem('kos-console-prefs',JSON.stringify(prefs))}catch(e){}};
   const toast=msg=>{const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2200)};
@@ -339,7 +375,7 @@ body[data-dashboard="custom"] .xbox-tile{min-height:120px}
     $('.tiles').style.gap=prefs.density==='compact'?'8px':'14px';
     $$('.dashboard-tabs button').forEach(b=>{const active=b.dataset.dashboard===prefs.dashboard;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
     document.body.dataset.dashboard=prefs.dashboard;
-    const descriptions={blades:'Classic five-blade navigation with animated focus, category panels and a ConsoleOS-styled Guide.',nxe:'Xbox 360 New Xbox Experience-inspired green tile dashboard.',modern:'Original Xbox One 2013–15 home: featured content, a tile grid and pinned items.',xbox17:'Xbox One 2017+ Fluent-era home with content rows and a denser tile layout.',series:'Xbox Series X|S-inspired home with a personalized content feed and grouped game tiles.',ps3:'PlayStation 3 XMB-inspired horizontal category bar and vertical item list.',ps4:'PlayStation 4-inspired dark blue home with a horizontal row of large game tiles.',ps5:'PlayStation 5-inspired home with large media/game cards and a clean control strip.',switch:'Nintendo Switch HOME-inspired bright, simple row of game icons and system controls.',custom:'Your custom dashboard slot is ready. Community dashboard imports can be added later.'};
+    const descriptions={blades:'Classic five-blade navigation with animated focus, category panels and a ConsoleOS-styled Guide.',nxe:'Xbox 360 New Xbox Experience-inspired green tile dashboard.',modern:'Original Xbox One 2013–15 home: featured content, a tile grid and pinned items.',xbox17:'Xbox One X 2017+ Fluent-era home with a horizontal content ribbon, compact rectangular tiles and pinned items.',series:'Xbox Series X|S-inspired home with a personalized content feed and grouped game tiles.',ps3:'PlayStation 3 XMB-inspired horizontal category bar and vertical item list.',ps4:'PlayStation 4-inspired dark blue home with a horizontal row of large game tiles.',ps5:'PlayStation 5-inspired home with large media/game cards and a clean control strip.',switch:'Nintendo Switch HOME-inspired bright, simple row of game icons and system controls.',custom:'Your custom dashboard slot is ready. Community dashboard imports can be added later.'};
     $('#dashPreview').innerHTML='<h3>'+dashboardNames[prefs.dashboard]+'</h3><p>'+descriptions[prefs.dashboard]+'</p>';
     save();
   }
@@ -354,7 +390,7 @@ body[data-dashboard="custom"] .xbox-tile{min-height:120px}
   $$('.swatch').forEach(b=>b.addEventListener('click',()=>{prefs.accent=b.dataset.color;apply();toast('Accent updated')}));
   $$('.dashboard-tabs button').forEach(b=>b.addEventListener('click',()=>{prefs.dashboard=b.dataset.dashboard;apply();toast(dashboardNames[prefs.dashboard]+' preview selected')}));
   $('#applyDashboard').addEventListener('click',()=>{apply();page('home');toast(dashboardNames[prefs.dashboard]+' applied to Home')});
-  $('#resetPrefs').addEventListener('click',()=>{prefs={theme:'navy',accent:accents[0],wall:'aurora',density:'comfortable',dashboard:'modern'};apply();toast('Personalization reset')});
+  $('#resetPrefs').addEventListener('click',()=>{prefs={theme:'navy',accent:accents[0],wall:'aurora',density:'comfortable',dashboard:'xbox17'};apply();toast('Personalization reset')});
   $('#profileBtn').addEventListener('click',()=>toast('Profile system is planned for a later milestone'));
   const bladeOrder=['marketplace','xboxlive','games','media','system'];let activeBlade='games';
   function selectBlade(key,focus=false){if(!bladeOrder.includes(key))return;activeBlade=key;$('.blade-tab').forEach(b=>{const on=b.dataset.blade===key;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));if(on&&focus)b.focus()});$('[data-blade-panel]').forEach(p=>p.classList.toggle('active',p.dataset.bladePanel===key))}
@@ -392,7 +428,7 @@ body[data-dashboard="custom"] .xbox-tile{min-height:120px}
   $$('.guide-item').forEach(b=>b.addEventListener('click',()=>renderGuide(b.dataset.guide)));
   backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGuide()});
 
-  document.addEventListener('keydown',e=>{if(document.body.dataset.dashboard==='blades'&&$('#homePage').style.display!=='none'&&!backdrop.classList.contains('open')){const i=bladeOrder.indexOf(activeBlade);if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){e.preventDefault();selectBlade(bladeOrder[(i+bladeOrder.length-1)%bladeOrder.length],true);return}if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){e.preventDefault();selectBlade(bladeOrder[(i+1)%bladeOrder.length],true);return}if(e.key==='Enter'||e.key===' '){const first=$('[data-blade-panel="'+activeBlade+'"] button');if(first){e.preventDefault();first.focus();first.click();return}}}if(e.key==='Escape'){if(backdrop.classList.contains('open'))closeGuide();else page('home')}if((e.key==='F1'||(e.key==='g'&&e.altKey))&&!backdrop.classList.contains('open')){e.preventDefault();openGuide()}});
+  document.addEventListener('keydown',e=>{const typing=e.target&&(e.target.matches('input,textarea,select')||e.target.isContentEditable);if(!typing&&(e.key==='d'||e.key==='D')&&!backdrop.classList.contains('open')){e.preventDefault();openGuide();return}if(document.body.dataset.dashboard==='blades'&&$('#homePage').style.display!=='none'&&!backdrop.classList.contains('open')){const i=bladeOrder.indexOf(activeBlade);if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){e.preventDefault();selectBlade(bladeOrder[(i+bladeOrder.length-1)%bladeOrder.length],true);return}if(e.key==='ArrowRight'){e.preventDefault();selectBlade(bladeOrder[(i+1)%bladeOrder.length],true);return}if(e.key==='Enter'||e.key===' '){const first=$('[data-blade-panel="'+activeBlade+'"] button');if(first){e.preventDefault();first.focus();first.click();return}}}if(e.key==='Escape'){if(backdrop.classList.contains('open'))closeGuide();else page('home')}if((e.key==='F1'||(e.key==='g'&&e.altKey))&&!backdrop.classList.contains('open')){e.preventDefault();openGuide()}});
   function tick(){const d=new Date();$('#clock').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
   tick();setInterval(tick,30000);apply();
 })();
