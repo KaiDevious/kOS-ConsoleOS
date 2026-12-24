@@ -78,12 +78,31 @@ body[data-dashboard="switch"]{--bg:#e9edf2;--panel:#fff;--panel2:#dbe3eb;--text:
 body[data-dashboard="switch"] .topbar,body[data-dashboard="switch"] aside{background:#f8fafc;border-color:#c4ced9}body[data-dashboard="switch"] .nav{color:#25354a}body[data-dashboard="switch"] .nav.active{background:#dce6f0;color:#13253b}body[data-dashboard="switch"] .xbox-feature{background:linear-gradient(120deg,#e60012,#bf0010);color:white}body[data-dashboard="switch"] .xbox-feature-copy small{color:#fff}body[data-dashboard="switch"] .xbox-tile,body[data-dashboard="switch"] .xbox-wide-tile,body[data-dashboard="switch"] .xbox-pin{background:#fff;color:#1b2b40;border:1px solid #c4ced9;border-radius:12px}body[data-dashboard="switch"] .xbox-wide-tile small{color:#526174}body[data-dashboard="switch"] .xbox-feature-mark{color:#fff}
 body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#30245f,#102b4b)}
 @media(max-width:900px){body[data-dashboard="blades"] .xbox-tile-grid,body[data-dashboard="ps3"] .xbox-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
+
+    /* Console guide and system menus */
+    .guide-backdrop{display:none;position:fixed;inset:0;background:rgba(0,7,18,.68);backdrop-filter:blur(9px);z-index:30}
+    .guide-backdrop.open{display:flex;align-items:stretch}
+    .guide-panel{width:min(760px,94vw);margin:18px auto;background:#081b32;border:1px solid #315578;box-shadow:0 28px 90px #0009;display:grid;grid-template-columns:210px minmax(0,1fr);min-height:0;max-height:calc(100vh - 36px);overflow:hidden}
+    .guide-side{background:#061326;border-right:1px solid #24466f;padding:18px 12px;display:flex;flex-direction:column;gap:5px}
+    .guide-brand{font-size:11px;letter-spacing:.18em;color:#8ebce9;font-weight:900;padding:8px 12px 18px}
+    .guide-item{width:100%;text-align:left;border-radius:2px;background:transparent;border-color:transparent;padding:12px;color:#c8d9ed}
+    .guide-item.active{background:#12385d;border-left:4px solid var(--accent);padding-left:8px;color:#fff}
+    .guide-main{padding:25px;overflow:auto}.guide-main h2{font-size:26px;font-weight:500;margin:0 0 7px}.guide-main>p{color:var(--muted);font-size:13px;margin:0 0 20px}
+    .guide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .guide-card{min-height:95px;text-align:left;border-radius:3px;background:#102b49;padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+    .guide-card strong{font-size:14px}.guide-card small{font-size:11px;color:#a9c2da}
+    .guide-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;color:#91aaca;font-size:11px}
+    .guide-close{background:#16395d;border-radius:2px}
+    .menu-shortcut{font-size:11px;color:#9eb7d3;border:1px solid #315578;padding:6px 9px;border-radius:2px}
+    .top-actions #guideBtn{border-radius:2px;background:#12385d}
+    @media(max-width:600px){.guide-panel{width:100%;margin:0;max-height:100vh;grid-template-columns:125px minmax(0,1fr)}.guide-side{padding:12px 7px}.guide-item{font-size:11px;padding:11px 7px}.guide-main{padding:17px}.guide-cards{grid-template-columns:1fr}.guide-main h2{font-size:22px}}
+
+  </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand"><div class="mark">k</div><div>kOS <small>CONSOLEOS PREVIEW</small></div></div>
-    <div class="top-actions"><span class="status">● SYSTEM ONLINE · PRE-ALPHA</span><button id="profileBtn" aria-label="Profile">◉ Profile</button></div>
+    <div class="top-actions"><span class="status">● SYSTEM ONLINE · PRE-ALPHA</span><button id="guideBtn" aria-label="Open console menu">☰ Menu</button><button id="profileBtn" aria-label="Profile">◉ Profile</button></div>
   </header>
   <div class="layout">
     <aside aria-label="Main navigation">
@@ -138,6 +157,32 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
       </div><div style="margin-top:18px"><button id="resetPrefs">Reset personalization</button></div></section>
     </main>
   </div>
+
+  <div class="guide-backdrop" id="guideBackdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="guide-panel">
+      <nav class="guide-side" aria-label="Console menu">
+        <div class="guide-brand">kOS CONSOLE MENU</div>
+        <button class="guide-item active" data-guide="overview">⌂ &nbsp; Overview</button>
+        <button class="guide-item" data-guide="notifications">♧ &nbsp; Notifications</button>
+        <button class="guide-item" data-guide="friends">◉ &nbsp; Friends & party</button>
+        <button class="guide-item" data-guide="audio">♫ &nbsp; Audio</button>
+        <button class="guide-item" data-guide="capture">▣ &nbsp; Capture</button>
+        <button class="guide-item" data-guide="power">⏻ &nbsp; Power</button>
+      </nav>
+      <section class="guide-main">
+        <h2 id="guideTitle">Console menu</h2>
+        <p id="guideDescription">Quick access to your console controls and favorite destinations.</p>
+        <div class="guide-cards" id="guideCards">
+          <button class="guide-card" data-guide-action="home"><strong>Go to Home</strong><small>Return to your dashboard</small></button>
+          <button class="guide-card" data-guide-action="library"><strong>My games & apps</strong><small>Open your library</small></button>
+          <button class="guide-card" data-guide-action="dashboard"><strong>Dashboard studio</strong><small>Switch console layouts</small></button>
+          <button class="guide-card" data-guide-action="settings"><strong>Personalize</strong><small>Themes, accents and backgrounds</small></button>
+        </div>
+        <div class="guide-footer"><span>Keyboard: Esc closes · Tab navigates · Enter selects</span><button class="guide-close" id="closeGuide">Close menu</button></div>
+      </section>
+    </div>
+  </div>
+
   <footer><span>kOS ConsoleOS · Browser shell prototype · Not an operating system yet</span><span>Keyboard: Tab / Shift+Tab · Enter to activate · Esc closes panels</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -188,7 +233,36 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
   $('#applyDashboard').addEventListener('click',()=>{apply();page('home');toast(dashboardNames[prefs.dashboard]+' applied to Home')});
   $('#resetPrefs').addEventListener('click',()=>{prefs={theme:'navy',accent:accents[0],wall:'aurora',density:'comfortable',dashboard:'modern'};apply();toast('Personalization reset')});
   $('#profileBtn').addEventListener('click',()=>toast('Profile system is planned for a later milestone'));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){page('home')}});
+
+  const guideData = {
+    overview:{title:'Console menu',desc:'Quick access to your console controls and favorite destinations.',cards:[['Go to Home','Return to your dashboard','home'],['My games & apps','Open your library','library'],['Dashboard studio','Switch console layouts','dashboard'],['Personalize','Themes, accents and backgrounds','settings']]},
+    notifications:{title:'Notifications',desc:'Your system alerts will appear here. This preview has no online notification service connected.',cards:[['All caught up','No new notifications in this preview','noop'],['Notification settings','Manage alert preferences in a future update','settings']]},
+    friends:{title:'Friends & party',desc:'Social features are planned. No account or voice service is connected.',cards:[['Friends list','Online presence is not connected','noop'],['Start a party','Party and voice chat integration planned','noop']]},
+    audio:{title:'Audio',desc:'Quick audio controls preview. These controls do not change your device volume.',cards:[['Audio output','System audio routing is not connected','noop'],['Volume mixer','Per-app volume controls planned','noop']]},
+    capture:{title:'Capture',desc:'Capture tools will integrate with supported system services in a later build.',cards:[['Take screenshot','Capture integration planned','noop'],['Recording settings','Clip and recording controls planned','noop']]},
+    power:{title:'Power',desc:'Safe prototype power menu. These options do not shut down or restart your device.',cards:[['Sleep console','Sleep integration is not available in browser preview','noop'],['Restart shell','Reload this preview page','reload']]}
+  };
+  const backdrop=$('#guideBackdrop');
+  function openGuide(tab='overview'){backdrop.classList.add('open');renderGuide(tab);$('#closeGuide').focus()}
+  function closeGuide(){backdrop.classList.remove('open');$('#guideBtn').focus()}
+  function renderGuide(tab){
+    const data=guideData[tab]||guideData.overview;
+    $('#guideTitle').textContent=data.title;$('#guideDescription').textContent=data.desc;
+    $('.guide-item').forEach(b=>b.classList.toggle('active',b.dataset.guide===tab));
+    $('#guideCards').innerHTML=data.cards.map(([title,desc,action])=>'<button class="guide-card" data-guide-action="'+action+'"><strong>'+title+'</strong><small>'+desc+'</small></button>').join('');
+    $('#guideCards [data-guide-action]').forEach(b=>b.addEventListener('click',()=>{
+      const action=b.dataset.guideAction;
+      if(['home','library','dashboard','settings'].includes(action)){page(action);closeGuide();return}
+      if(action==='reload'){location.reload();return}
+      toast(action==='noop'?'This feature is planned for a later build':'Opening '+action);
+    }));
+  }
+  $('#guideBtn').addEventListener('click',()=>openGuide());
+  $('#closeGuide').addEventListener('click',closeGuide);
+  $('.guide-item').forEach(b=>b.addEventListener('click',()=>renderGuide(b.dataset.guide)));
+  backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGuide()});
+
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(backdrop.classList.contains('open'))closeGuide();else page('home')}if((e.key==='F1'||(e.key==='g'&&e.altKey))&&!backdrop.classList.contains('open')){e.preventDefault();openGuide()}});
   function tick(){const d=new Date();$('#clock').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
   tick();setInterval(tick,30000);apply();
 })();
