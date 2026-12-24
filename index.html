@@ -424,6 +424,16 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
     }));
   }
   $('#guideBtn').addEventListener('click',()=>openGuide());
+  // Capture the physical D key before focused controls or browser-level handlers.
+  window.addEventListener('keydown',e=>{
+    const target=e.target;
+    const editing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+    if(e.code==='KeyD'&&!editing&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if(!backdrop.classList.contains('open'))openGuide();
+    }
+  },true);
   $('#closeGuide').addEventListener('click',closeGuide);
   $$('.guide-item').forEach(b=>b.addEventListener('click',()=>renderGuide(b.dataset.guide)));
   backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGuide()});
