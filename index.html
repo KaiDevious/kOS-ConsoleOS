@@ -351,6 +351,62 @@ body[data-dashboard="custom"] .xbox-dashboard{min-height:calc(100vh - 190px)}
 }
 </style>
 
+
+<style>
+/* Final console layout pass: viewport-safe Guide and distinct dashboard compositions. */
+#guideBackdrop.open{
+ position:fixed!important;inset:0!important;z-index:99999!important;
+ width:100vw;height:100vh;height:100svh;max-width:none;max-height:none;
+ margin:0!important;padding:12px!important;box-sizing:border-box;
+ display:grid!important;place-items:center!important;
+ overflow:auto!important;overscroll-behavior:contain;
+ background:rgba(0,7,18,.82);backdrop-filter:blur(8px);
+}
+#guideBackdrop .guide-panel{
+ position:relative!important;inset:auto!important;
+ width:min(1040px,calc(100vw - 24px))!important;
+ max-height:calc(100vh - 24px)!important;max-height:calc(100svh - 24px)!important;
+ height:auto!important;margin:0!important;overflow:hidden!important;
+ transform:none;align-self:center;
+}
+#guideBackdrop .guide-main{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+@media(max-width:680px){
+ #guideBackdrop.open{padding:6px!important;place-items:center!important}
+ #guideBackdrop .guide-panel{width:calc(100vw - 12px)!important;max-height:calc(100vh - 12px)!important;max-height:calc(100svh - 12px)!important;grid-template-columns:112px minmax(0,1fr)}
+ #guideBackdrop .guide-main{padding:14px}
+ #guideBackdrop .guide-side{padding:10px 6px}
+ #guideBackdrop .guide-item{padding:10px 6px;font-size:10px}
+}
+@media(max-height:520px){
+ #guideBackdrop.open{place-items:start center!important}
+ #guideBackdrop .guide-panel{max-height:calc(100vh - 12px)!important;max-height:calc(100svh - 12px)!important}
+}
+/* Every selectable dashboard gets its own visual language and responsive geometry. */
+body[data-dashboard="blades"] .blades-dashboard{height:100vh;height:100svh;min-height:100vh;min-height:100svh}
+body[data-dashboard="nxe"] .xbox-feature{background:linear-gradient(135deg,#3b873b,#173c22)!important}
+body[data-dashboard="nxe"] .xbox-tile{background:linear-gradient(145deg,#3d8d40,#245d30)!important;border:1px solid #75b76a}
+body[data-dashboard="modern"] .xbox-feature{background:linear-gradient(135deg,#075c91,#092b4c)!important}
+body[data-dashboard="modern"] .xbox-tile{background:#0876a8!important;border:1px solid #2aa5d2}
+body[data-dashboard="xbox17"] .xbox-feature{background:linear-gradient(135deg,#164f83,#101f37)!important}
+body[data-dashboard="xbox17"] .xbox-tile{background:#12385b!important;border:1px solid #28547b}
+body[data-dashboard="series"] .xbox-feature{background:linear-gradient(135deg,#087c83,#102b4b)!important}
+body[data-dashboard="series"] .xbox-tile{background:#174b58!important;border:1px solid #277b86;border-radius:5px!important}
+body[data-dashboard="ps3"] .console-ribbon{background:linear-gradient(90deg,#071a35,#1d4778)!important}
+body[data-dashboard="ps3"] .console-ribbon span{padding:18px 22px;font-size:12px}
+body[data-dashboard="ps3"] .xbox-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body[data-dashboard="ps3"] .xbox-tile{background:linear-gradient(135deg,#2b6598,#102d52)!important;border:1px solid #4b83b5}
+body[data-dashboard="ps4"] .xbox-feature{background:linear-gradient(120deg,#174b86,#101d36)!important}
+body[data-dashboard="ps4"] .xbox-tile{background:linear-gradient(145deg,#1c4b7d,#10294d)!important;border:1px solid #315f91}
+body[data-dashboard="ps5"] .xbox-feature{background:linear-gradient(120deg,#475b78,#202b40)!important;border:1px solid #71849e}
+body[data-dashboard="ps5"] .xbox-tile{background:linear-gradient(145deg,#34465f,#202c40)!important;border:1px solid #52657e;border-radius:12px!important}
+body[data-dashboard="switch"] .xbox-feature{background:linear-gradient(110deg,#e60012,#b90018)!important}
+body[data-dashboard="switch"] .xbox-tile{background:#fff!important;color:#1b2b40!important;border:1px solid #c4ced9;border-radius:14px!important}
+body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(135deg,#35286d,#0b3856)!important}
+body[data-dashboard="custom"] .xbox-tile{background:linear-gradient(145deg,#2b285c,#12334e)!important;border:1px solid #625a9c}
+/* Keep the D MENU control pinned independently of document layout. */
+body[data-dashboard] #guideBtn{top:10px!important;right:10px!important;z-index:100000!important}
+</style>
+
 </head>
 <body>
   <header class="topbar">
@@ -682,6 +738,31 @@ body[data-dashboard="custom"] .xbox-dashboard{min-height:calc(100vh - 190px)}
   }
   document.addEventListener('keydown',handleConsoleShortcut,true);
   $$('.guide-item').forEach(b=>b.addEventListener('click',()=>renderGuide(b.dataset.guide)));
+
+  // Consistent keyboard navigation across every dashboard, not only Blades.
+  document.addEventListener('keydown',e=>{
+    if(backdrop.classList.contains('open')) return;
+    const target=e.target;
+    if(target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    const k=e.key;
+    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(k)) return;
+    const home=$('#homePage');
+    if(!home||getComputedStyle(home).display==='none') return;
+    if(prefs.dashboard==='blades'){
+      const delta=(k==='ArrowLeft'||k==='ArrowUp')?-1:1;
+      const idx=bladeOrder.indexOf(activeBlade);
+      selectBlade(bladeOrder[(idx+delta+bladeOrder.length)%bladeOrder.length],true);
+      e.preventDefault();return;
+    }
+    const candidates=Array.from(home.querySelectorAll('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])'))
+      .filter(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
+    if(!candidates.length)return;
+    const current=candidates.indexOf(document.activeElement);
+    const delta=(k==='ArrowLeft'||k==='ArrowUp')?-1:1;
+    const next=(current<0?(delta>0?0:candidates.length-1):(current+delta+candidates.length)%candidates.length);
+    candidates[next].focus();e.preventDefault();
+  });
+
   updateGuideCount();
   function tick(){const d=new Date();$('#clock').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
   tick();setInterval(tick,30000);apply();
