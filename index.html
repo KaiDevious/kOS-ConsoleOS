@@ -410,8 +410,8 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
   $('#resetPrefs').addEventListener('click',()=>{prefs={theme:'navy',accent:accents[0],wall:'aurora',density:'comfortable',dashboard:'xbox17'};apply();toast('Personalization reset')});
   $('#profileBtn').addEventListener('click',()=>toast('Profile system is planned for a later milestone'));
   const bladeOrder=['marketplace','xboxlive','games','media','system'];let activeBlade='games';
-  function selectBlade(key,focus=false){if(!bladeOrder.includes(key))return;activeBlade=key;$('.blade-tab').forEach(b=>{const on=b.dataset.blade===key;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));if(on&&focus)b.focus()});$('[data-blade-panel]').forEach(p=>p.classList.toggle('active',p.dataset.bladePanel===key))}
-  $('.blade-tab').forEach(b=>b.addEventListener('click',()=>selectBlade(b.dataset.blade)));
+  function selectBlade(key,focus=false){if(!bladeOrder.includes(key))return;activeBlade=key;$$('.blade-tab').forEach(b=>{const on=b.dataset.blade===key;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));if(on&&focus)b.focus()});$$('[data-blade-panel]').forEach(p=>p.classList.toggle('active',p.dataset.bladePanel===key))}
+  $$('.blade-tab').forEach(b=>b.addEventListener('click',()=>selectBlade(b.dataset.blade)));
   $('#bladesGuideTrigger').addEventListener('click',()=>openGuide());
   $('#bladesDashboard').addEventListener('click',e=>{const app=e.target.closest('[data-app]');if(app){toast(app.dataset.app+' · integration planned');return}const action=e.target.closest('[data-action]');if(action)page(action.dataset.action==='dashboard'?'dashboard':'settings')});
   function tickBlades(){const d=new Date();$('#bladesClock').textContent=d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}tickBlades();setInterval(tickBlades,30000);
@@ -496,7 +496,7 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
     const data=pages[tab]||pages.overview;
     $('#guideTitle').textContent=data[0];
     $('#guideDescription').textContent=data[1];
-    $('.guide-item').forEach(b=>b.classList.toggle('active',b.dataset.guide===tab));
+    $$('.guide-item').forEach(b=>b.classList.toggle('active',b.dataset.guide===tab));
     $('#guideCards').innerHTML=data[2].join('');
     updateGuideCount();
   }
