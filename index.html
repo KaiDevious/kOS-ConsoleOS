@@ -72,10 +72,10 @@
     <aside aria-label="Main navigation">
       <div class="nav-label">CONSOLE</div>
       <button class="nav active" data-page="home"><span class="ico">⌂</span> Home</button>
-      <button class="nav" data-page="library"><span class="ico">▦</span> Library</button>
-      <button class="nav" data-page="store"><span class="ico">◇</span> Discover</button>
+      <button class="nav" data-page="library"><span class="ico">▦</span> My games & apps</button>
+      <button class="nav" data-page="store"><span class="ico">◇</span> Store & pins</button>
       <div class="nav-label">SYSTEM</div>
-      <button class="nav" data-page="dashboard"><span class="ico">▣</span> Dashboards</button>
+      <button class="nav" data-page="dashboard"><span class="ico">▣</span> Dashboard studio</button>
       <button class="nav" data-page="settings"><span class="ico">⚙</span> Personalize</button>
     </aside>
     <main>
@@ -134,6 +134,7 @@
   const accents=['#4b9dff','#a78bfa','#39c6a3','#f0a34a','#f16f9b','#e45b65'];
   let prefs={theme:'navy',accent:'#4b9dff',wall:'aurora',density:'comfortable',dashboard:'modern'};
   try{prefs={...prefs,...JSON.parse(localStorage.getItem('kos-console-prefs')||'{}')}}catch(e){}
+  if(prefs.dashboard==='ps')prefs.dashboard='modern';
   const save=()=>{try{localStorage.setItem('kos-console-prefs',JSON.stringify(prefs))}catch(e){}};
   const toast=msg=>{const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2200)};
   function apply(){
@@ -151,7 +152,8 @@
     save();
   }
   function page(name){$$('main>section').forEach(s=>s.classList.remove('open'));$('#homePage').style.display=name==='home'?'block':'none';if(name!=='home')$('#'+name+'Page').classList.add('open');$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
-  $$('.nav').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+  $('.nav').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+  $('[data-page]:not(.nav)').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
   $$('[data-action]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.action==='library'?'library':'settings')));
   $$('[data-app]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.app+' · launch integration planned')));
   $('#themeSelect').addEventListener('change',e=>{prefs.theme=e.target.value;apply();toast('Theme applied')});
