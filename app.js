@@ -198,6 +198,10 @@
         guideCard("Sleep console","Show the simulated CRT sleep animation.","sleep"),
         guideCard("Restart shell","Reload the browser page.","reload"),
         guideCard("Close menu","Return to the dashboard.","close")
+      ]],
+      credits:["Credits","Community projects that helped inform the ConsoleOS dashboard design. These are references and acknowledgements, not bundled Electron software.",[
+        '<div class="guide-list"><div class="guide-row"><div><strong>Xenia Dashboard</strong><small>By ALHROOBIX · MIT licensed · A feature-rich Xenia frontend whose dashboard and theme system informed this work.<br><a href="https://github.com/ALHROOBIX/Xenia-Dashboard" target="_blank" rel="noopener noreferrer">View Xenia Dashboard on GitHub</a></small></div></div><div class="guide-row"><div><strong>Blades 2005 Theme for Xenia Dashboard</strong><small>By ALHROOBIX · MIT licensed · The direct visual and interaction reference for the classic Blades-style direction.<br><a href="https://github.com/ALHROOBIX/Blades-2005-Theme-for-Xenia-Dashboard" target="_blank" rel="noopener noreferrer">View Blades 2005 Theme on GitHub</a></small></div></div></div>',
+        '<p>ConsoleOS is a separate browser-based implementation. Xenia Dashboard is an Electron application, so its runtime-specific features are not used here. Microsoft-owned branding, artwork and sounds are not being claimed as part of these projects.</p>'
       ]]
     };
     const selected=content[tab]||content.overview;
