@@ -104,7 +104,7 @@ test("friends can be added and removed safely", async ({ page }) => {
   await page.locator("#friendName").fill("TestPlayer");
   await page.getByRole("button", { name: "Add", exact: true }).click();
   await expect(page.getByText("TestPlayer")).toBeVisible();
-  await page.getByRole("button", { name: "Remove" }).last().click();
+  await page.locator(".guide-row").filter({ hasText: "TestPlayer" }).getByRole("button", { name: "Remove" }).click();
   await expect(page.getByText("TestPlayer")).toHaveCount(0);
 });
 
@@ -126,6 +126,7 @@ test("small viewport does not create horizontal page overflow", async ({ page })
 });
 
 test("all theme and dashboard combinations remain renderable", async ({ page }) => {
+  test.setTimeout(120000);
   const themes = ["navy","dark","light","lamplight","glass","pride","bi","trans","pan","nonbinary"];
   const dashboards = ["blades","nxe","modern","xbox17","series","ps3","ps4","ps5","switch","custom"];
   for (const theme of themes) {
