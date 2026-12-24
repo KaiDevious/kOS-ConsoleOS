@@ -250,3 +250,20 @@ body[data-dashboard="blades"] #homeView>.page-heading,
 body[data-dashboard="blades"] #homeView>.section-heading,
 body[data-dashboard="blades"] #homeView>.dashboard-pins{display:none}
 body[data-dashboard="blades"] .blades-ui{min-height:min(650px,calc(100vh - var(--topbar) - 90px))}
+
+/* Keep the Liquid Glass theme readable where blur/transparency is unavailable or reduced. */
+@supports not (backdrop-filter:blur(1px)){
+  body[data-theme="glass"]{--surface:#173a56;--surface-2:#245273;--surface-3:#32698b;--line:#6e9ab7}
+  body[data-theme="glass"] .app-topbar,
+  body[data-theme="glass"] .guide-window{background:var(--bg-elevated)}
+}
+@media(prefers-reduced-transparency:reduce){
+  body[data-theme="glass"]{--surface:#173a56;--surface-2:#245273;--surface-3:#32698b;--line:#6e9ab7}
+  body[data-theme="glass"] .app-topbar,
+  body[data-theme="glass"] .guide-window{backdrop-filter:none;background:var(--bg-elevated)}
+}
+/* Darken pride flag wallpapers behind page text; the accurate flag colors remain in theme swatches. */
+body[data-theme="pride"]{--wallpaper:linear-gradient(135deg,#0b152b99,#0b152b99),linear-gradient(125deg,#e34c4c,#ed9a46 22%,#e7d94b 40%,#4abf78 58%,#438de2 76%,#9c5acb)}
+body[data-theme="trans"]{--wallpaper:linear-gradient(135deg,#0b152b99,#0b152b99),linear-gradient(135deg,#5bcff4,#f5a9b8 34%,#fff 50%,#f5a9b8 66%,#5bcff4)}
+body[data-theme="pan"]{--wallpaper:linear-gradient(135deg,#0b152b99,#0b152b99),linear-gradient(135deg,#f04491,#f4a64a 50%,#31a8df)}
+body[data-theme="nonbinary"]{--wallpaper:linear-gradient(135deg,#0b152b99,#0b152b99),linear-gradient(135deg,#f4e34e,#fff 28%,#9a58c9 60%,#28213e)}
