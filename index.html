@@ -98,6 +98,100 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
     @media(max-width:600px){.guide-panel{width:100%;margin:0;max-height:100vh;grid-template-columns:125px minmax(0,1fr)}.guide-side{padding:12px 7px}.guide-item{font-size:11px;padding:11px 7px}.guide-main{padding:17px}.guide-cards{grid-template-columns:1fr}.guide-main h2{font-size:22px}}
 
   </style>
+
+<style>
+/* Console dashboard geometry: rectangular tiles and generation-specific compositions. */
+.console-ribbon{display:none;align-items:center;gap:0;overflow:auto;white-space:nowrap;margin:0 0 14px;border-bottom:1px solid var(--line);background:#071a30}
+.console-ribbon span{padding:13px 19px;font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--muted);border-bottom:3px solid transparent}
+.console-ribbon span:first-child{color:var(--text);border-bottom-color:var(--accent)}
+.xbox-dashboard .xbox-tile,.xbox-dashboard .xbox-wide-tile,.xbox-dashboard .xbox-pin{border-radius:2px}
+.xbox-tile{min-height:112px}
+.xbox-tile-grid{grid-auto-rows:minmax(112px,auto)}
+/* Blades: horizontal category strip with long, low rectangular blades. */
+body[data-dashboard="blades"] .console-ribbon{display:flex;background:#152b19;border-color:#4b7540}
+body[data-dashboard="blades"] .xbox-dashboard{display:block;min-height:0}
+body[data-dashboard="blades"] .xbox-feature{display:none}
+body[data-dashboard="blades"] .xbox-right{display:grid;grid-template-rows:auto auto;gap:10px}
+body[data-dashboard="blades"] .xbox-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:108px}
+body[data-dashboard="blades"] .xbox-tile{min-height:0;height:108px;padding:12px 15px;background:linear-gradient(180deg,#386c3b,#234a2b);border:1px solid #6c9c55;box-shadow:inset 0 1px #ffffff24}
+body[data-dashboard="blades"] .xbox-tile .tile-icon{font-size:22px}
+body[data-dashboard="blades"] .xbox-wide-tile-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-dashboard="blades"] .xbox-wide-tile{min-height:82px;padding:12px;background:#1d4027;border:1px solid #476d3b}
+body[data-dashboard="blades"] .xbox-pins{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-dashboard="blades"] .xbox-pin{min-height:68px;background:#1d4027;border:1px solid #476d3b}
+/* NXE: green tile wall with a broad featured tile and rectangular app panels. */
+body[data-dashboard="nxe"] .xbox-dashboard{grid-template-columns:minmax(240px,.9fr) minmax(0,1.4fr);min-height:330px}
+body[data-dashboard="nxe"] .xbox-feature{min-height:330px}
+body[data-dashboard="nxe"] .xbox-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:145px}
+body[data-dashboard="nxe"] .xbox-tile{height:145px;min-height:0;background:#34733a;border:1px solid #609c55}
+body[data-dashboard="nxe"] .xbox-wide-tile-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Xbox One 2013–15: original featured panel + right-side rectangular tile cluster. */
+body[data-dashboard="modern"] .xbox-dashboard{grid-template-columns:minmax(260px,1.05fr) minmax(360px,1fr)}
+body[data-dashboard="modern"] .xbox-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+body[data-dashboard="modern"] .xbox-tile{min-height:150px}
+/* Xbox One 2017+: horizontal content rows and compact rectangular tiles. */
+body[data-dashboard="xbox17"] .console-ribbon{display:flex}
+body[data-dashboard="xbox17"] .xbox-dashboard{grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr);min-height:270px}
+body[data-dashboard="xbox17"] .xbox-feature{min-height:270px}
+body[data-dashboard="xbox17"] .xbox-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:115px}
+body[data-dashboard="xbox17"] .xbox-tile{height:115px;min-height:0;padding:12px}
+body[data-dashboard="xbox17"] .xbox-wide-tile-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-dashboard="xbox17"] .xbox-pin{min-height:76px}
+/* Series: content-first dashboard with wide featured content and rectangular rows. */
+body[data-dashboard="series"] .console-ribbon{display:flex}
+body[data-dashboard="series"] .xbox-dashboard{grid-template-columns:minmax(300px,1.2fr) minmax(300px,1fr);min-height:300px}
+body[data-dashboard="series"] .xbox-feature{min-height:300px}
+body[data-dashboard="series"] .xbox-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:125px}
+body[data-dashboard="series"] .xbox-tile{height:125px;min-height:0;border-radius:3px}
+body[data-dashboard="series"] .xbox-wide-tile{min-height:85px}
+/* PS3 XMB: horizontal category ribbon above a simple horizontal item strip. */
+body[data-dashboard="ps3"] .console-ribbon{display:flex;background:#071b35}
+body[data-dashboard="ps3"] .xbox-dashboard{display:block;min-height:0}
+body[data-dashboard="ps3"] .xbox-feature{display:none}
+body[data-dashboard="ps3"] .xbox-right{display:block}
+body[data-dashboard="ps3"] .xbox-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:90px}
+body[data-dashboard="ps3"] .xbox-tile{height:90px;min-height:0;background:linear-gradient(180deg,#244f7c,#102c50);border:1px solid #37628d}
+body[data-dashboard="ps3"] .xbox-wide-tile-row{display:none}
+body[data-dashboard="ps3"] .xbox-pins{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-dashboard="ps3"] .xbox-pin{min-height:70px;background:#102c50}
+/* PS4: horizontal game carousel feel with wide game cards. */
+body[data-dashboard="ps4"] .xbox-dashboard{display:block;min-height:0}
+body[data-dashboard="ps4"] .xbox-feature{min-height:185px;margin-bottom:10px}
+body[data-dashboard="ps4"] .xbox-feature-mark{display:none}
+body[data-dashboard="ps4"] .xbox-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:155px}
+body[data-dashboard="ps4"] .xbox-tile{height:155px;min-height:0;justify-content:end}
+body[data-dashboard="ps4"] .xbox-wide-tile-row{display:none}
+/* PS5: media hub header and broad rectangular game/app cards. */
+body[data-dashboard="ps5"] .console-ribbon{display:flex;background:#111a2a}
+body[data-dashboard="ps5"] .xbox-dashboard{display:block;min-height:0}
+body[data-dashboard="ps5"] .xbox-feature{min-height:175px;margin-bottom:12px}
+body[data-dashboard="ps5"] .xbox-feature-mark{display:none}
+body[data-dashboard="ps5"] .xbox-tile-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:140px}
+body[data-dashboard="ps5"] .xbox-tile{height:140px;min-height:0;border-radius:8px;justify-content:end}
+body[data-dashboard="ps5"] .xbox-wide-tile-row{display:none}
+/* Switch: clean white system with a single horizontal row of game tiles. */
+body[data-dashboard="switch"] .console-ribbon{display:flex;background:#f8fafc;border-color:#c4ced9}
+body[data-dashboard="switch"] .xbox-dashboard{display:block;min-height:0}
+body[data-dashboard="switch"] .xbox-feature{min-height:125px;margin-bottom:12px}
+body[data-dashboard="switch"] .xbox-feature-mark{display:none}
+body[data-dashboard="switch"] .xbox-tile-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:130px}
+body[data-dashboard="switch"] .xbox-tile{height:130px;min-height:0;justify-content:end;border-radius:50%}
+body[data-dashboard="switch"] .xbox-wide-tile-row{display:none}
+body[data-dashboard="switch"] .xbox-pins{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-dashboard="switch"] .xbox-pin{min-height:65px}
+/* Custom stays modular but uses the same rectangular tile rule. */
+body[data-dashboard="custom"] .xbox-tile{min-height:120px}
+@media(max-width:900px){
+ body[data-dashboard="blades"] .xbox-tile-grid,body[data-dashboard="ps3"] .xbox-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-dashboard="ps4"] .xbox-tile-grid,body[data-dashboard="ps5"] .xbox-tile-grid,body[data-dashboard="switch"] .xbox-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-dashboard="nxe"] .xbox-dashboard,body[data-dashboard="modern"] .xbox-dashboard,body[data-dashboard="xbox17"] .xbox-dashboard,body[data-dashboard="series"] .xbox-dashboard{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ body[data-dashboard="ps4"] .xbox-tile-grid,body[data-dashboard="ps5"] .xbox-tile-grid,body[data-dashboard="switch"] .xbox-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-dashboard="blades"] .xbox-wide-tile-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+
 </head>
 <body>
   <header class="topbar">
@@ -117,6 +211,7 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
     <main>
       <section id="homePage">
         <div class="xbox-home-head"><div><div class="eyebrow">HOME</div><h1>Welcome back</h1></div><div class="date" id="clock">LOCAL SESSION</div></div>
+        <div class="console-ribbon" aria-label="Dashboard categories"><span>HOME</span><span>GAMES</span><span>APPS</span><span>STORE</span><span>COMMUNITY</span><span>SETTINGS</span></div>
         <div class="xbox-dashboard">
           <button class="xbox-feature" data-app="kOS ConsoleOS"><span class="xbox-kicker">FEATURED</span><span class="xbox-feature-mark">k</span><span class="xbox-feature-copy"><strong>kOS CONSOLEOS</strong><small>Your console. Your dashboard.</small></span></button>
           <div class="xbox-right">
@@ -220,7 +315,7 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
     $('#dashPreview').innerHTML='<h3>'+dashboardNames[prefs.dashboard]+'</h3><p>'+descriptions[prefs.dashboard]+'</p>';
     save();
   }
-  function page(name){$$('main>section').forEach(s=>s.classList.remove('open'));$('#homePage').style.display=name==='home'?'block':'none';if(name!=='home')$('#'+name+'Page').classList.add('open');$$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
+  function page(name){$$('main>section').forEach(s=>s.classList.remove('open'));$('#homePage').style.display=name==='home'?'block':'none';if(name!=='home')$('#'+name+'Page').classList.add('open');$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
   $$('.nav').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
   $$('[data-page]:not(.nav)').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
   $$('[data-action]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.action==='library'?'library':'settings')));
