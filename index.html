@@ -315,7 +315,7 @@ body[data-dashboard="custom"] .xbox-tile{min-height:120px}
     $('#dashPreview').innerHTML='<h3>'+dashboardNames[prefs.dashboard]+'</h3><p>'+descriptions[prefs.dashboard]+'</p>';
     save();
   }
-  function page(name){$$('main>section').forEach(s=>s.classList.remove('open'));$('#homePage').style.display=name==='home'?'block':'none';if(name!=='home')$('#'+name+'Page').classList.add('open');$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
+  function page(name){$$('main>section').forEach(s=>s.classList.remove('open'));$('#homePage').style.display=name==='home'?'block':'none';if(name!=='home')$('#'+name+'Page').classList.add('open');$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
   $$('.nav').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
   $$('[data-page]:not(.nav)').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
   $$('[data-action]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.action==='library'?'library':'settings')));
