@@ -103,6 +103,20 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
     .guide-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;color:#91aaca;font-size:11px}
     .guide-close{display:inline-block;text-decoration:none;color:#fff;background:#16395d;border-radius:2px;padding:10px 14px;border:1px solid #315578;font:inherit}
     .menu-shortcut{font-size:11px;color:#9eb7d3;border:1px solid #315578;padding:6px 9px;border-radius:2px}
+    .guide-count{display:inline-flex;float:right;min-width:18px;height:18px;align-items:center;justify-content:center;border-radius:20px;background:var(--accent);color:#06152b;font-size:10px;font-weight:900}
+    .guide-notice-list,.guide-friend-list{display:grid;gap:8px;grid-column:1/-1}
+    .guide-notice,.guide-friend{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:#102b49;border:1px solid #315578}
+    .guide-notice>div,.guide-friend>span{display:grid;gap:4px}.guide-notice small,.guide-friend small{color:#a9c2da;font-size:11px}.guide-notice.read{opacity:.65}
+    .guide-notice button,.guide-friend button,.guide-audio-control button,.guide-add-friend button,.guide-status-row select{padding:8px 11px}
+    .guide-empty{color:#a9c2da;padding:18px}.guide-status-row,.guide-audio-control{grid-column:1/-1;display:grid;gap:10px;padding:15px;background:#102b49;border:1px solid #315578}
+    .guide-status-row{grid-template-columns:1fr 160px;align-items:center}.guide-audio-control label{display:flex;justify-content:space-between}
+    .guide-audio-control input{width:100%;accent-color:var(--accent)}
+    .guide-friend i{display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:50%;background:#48cf8b}
+    .guide-add-friend{grid-column:1/-1;display:flex;gap:8px}.guide-add-friend input{flex:1;min-width:0;padding:10px;background:#071a30;color:#fff;border:1px solid #315578}
+    .guide-sleep-screen{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#020812;color:#fff;text-align:center}
+    .guide-sleep-screen>div{max-width:420px;padding:30px}.sleep-mark{margin:auto;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:#12385d;color:#fff;font-size:40px;font-weight:900}
+    .guide-sleep-screen p{color:#a9c2da;line-height:1.6}.guide-sleep-screen button{padding:12px 24px;background:#174b7b;color:#fff;border:1px solid #4d83b3}
+    @media(max-width:600px){.guide-notice,.guide-friend{align-items:flex-start;flex-direction:column}.guide-add-friend{flex-direction:column}.guide-status-row{grid-template-columns:1fr}}
     .top-actions #guideBtn{border-radius:2px;background:#12385d}
     @media(max-width:600px){.guide-panel{width:100%;margin:0;max-height:100vh;grid-template-columns:125px minmax(0,1fr)}.guide-side{padding:12px 7px}.guide-item{font-size:11px;padding:11px 7px}.guide-main{padding:17px}.guide-cards{grid-template-columns:1fr}.guide-main h2{font-size:22px}}
 
@@ -324,10 +338,11 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
       <nav class="guide-side" aria-label="Console menu">
         <div class="guide-brand">kOS CONSOLE MENU</div>
         <button class="guide-item active" data-guide="overview">⌂ &nbsp; Overview</button>
-        <button class="guide-item" data-guide="notifications">♧ &nbsp; Notifications</button>
+        <button class="guide-item" data-guide="notifications">♧ &nbsp; Notifications <span id="guideNotifCount" class="guide-count">1</span></button>
         <button class="guide-item" data-guide="friends">◉ &nbsp; Friends & party</button>
         <button class="guide-item" data-guide="audio">♫ &nbsp; Audio</button>
         <button class="guide-item" data-guide="capture">▣ &nbsp; Capture</button>
+        <button class="guide-item" data-guide="settings">⚙ &nbsp; Settings</button>
         <button class="guide-item" data-guide="power">⏻ &nbsp; Power</button>
       </nav>
       <section class="guide-main">
@@ -402,15 +417,25 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
   function tickBlades(){const d=new Date();$('#bladesClock').textContent=d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}tickBlades();setInterval(tickBlades,30000);
 
 
-  const guideData = {
-    overview:{title:'Console menu',desc:'Quick access to your console controls and favorite destinations.',cards:[['Go to Home','Return to your dashboard','home'],['My games & apps','Open your library','library'],['Dashboard studio','Switch console layouts','dashboard'],['Personalize','Themes, accents and backgrounds','settings']]},
-    notifications:{title:'Notifications',desc:'Your system alerts will appear here. This preview has no online notification service connected.',cards:[['All caught up','No new notifications in this preview','noop'],['Notification settings','Manage alert preferences in a future update','settings']]},
-    friends:{title:'Friends & party',desc:'Social features are planned. No account or voice service is connected.',cards:[['Friends list','Online presence is not connected','noop'],['Start a party','Party and voice chat integration planned','noop']]},
-    audio:{title:'Audio',desc:'Quick audio controls preview. These controls do not change your device volume.',cards:[['Audio output','System audio routing is not connected','noop'],['Volume mixer','Per-app volume controls planned','noop']]},
-    capture:{title:'Capture',desc:'Capture tools will integrate with supported system services in a later build.',cards:[['Take screenshot','Capture integration planned','noop'],['Recording settings','Clip and recording controls planned','noop']]},
-    power:{title:'Power',desc:'Safe prototype power menu. These options do not shut down or restart your device.',cards:[['Sleep console','Sleep integration is not available in browser preview','noop'],['Restart shell','Reload this preview page','reload']]}
-  };
   const backdrop=$('#guideBackdrop');
+  let guideTab='overview';
+  let guideVolume=Number(localStorage.getItem('kos-console-volume')||'70');
+  let guideMuted=localStorage.getItem('kos-console-muted')==='true';
+  let guideStatus=localStorage.getItem('kos-console-status')||'Online';
+  let guideFriends=JSON.parse(localStorage.getItem('kos-console-friends')||'["PlayerOne","PixelPilot","NovaWave"]');
+  let guideNotifications=JSON.parse(localStorage.getItem('kos-console-notifications')||'[{"title":"ConsoleOS preview ready","detail":"Your local console menu is ready to use.","time":"Just now","read":false}]');
+  function saveGuideState(){
+    localStorage.setItem('kos-console-volume',String(guideVolume));
+    localStorage.setItem('kos-console-muted',String(guideMuted));
+    localStorage.setItem('kos-console-status',guideStatus);
+    localStorage.setItem('kos-console-friends',JSON.stringify(guideFriends));
+    localStorage.setItem('kos-console-notifications',JSON.stringify(guideNotifications));
+  }
+  function updateGuideCount(){
+    const count=guideNotifications.filter(n=>!n.read).length;
+    const el=$('#guideNotifCount');
+    if(el){el.textContent=count?String(count):'';el.style.display=count?'inline-flex':'none'}
+  }
   function openGuide(tab='overview'){
     renderGuide(tab);
     backdrop.classList.add('open');
@@ -425,18 +450,113 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
     document.body.style.overflow='';
     $('#guideBtn').focus();
   }
-  function renderGuide(tab){
-    const data=guideData[tab]||guideData.overview;
-    $('#guideTitle').textContent=data.title;$('#guideDescription').textContent=data.desc;
-    $$('.guide-item').forEach(b=>b.classList.toggle('active',b.dataset.guide===tab));
-    $('#guideCards').innerHTML=data.cards.map(([title,desc,action])=>'<button class="guide-card" data-guide-action="'+action+'"><strong>'+title+'</strong><small>'+desc+'</small></button>').join('');
-    $$('#guideCards [data-guide-action]').forEach(b=>b.addEventListener('click',()=>{
-      const action=b.dataset.guideAction;
-      if(['home','library','dashboard','settings'].includes(action)){page(action);closeGuide();return}
-      if(action==='reload'){location.reload();return}
-      toast(action==='noop'?'This feature is planned for a later build':'Opening '+action);
-    }));
+  function guideCard(title,desc,action){return '<button class="guide-card" data-guide-action="'+action+'"><strong>'+title+'</strong><small>'+desc+'</small></button>'}
+  function renderGuide(tab=guideTab){
+    guideTab=tab;
+    const pages={
+      overview:['Console menu','Your shortcuts, activity and console controls.',[
+        guideCard('Home','Return to your dashboard.','home'),
+        guideCard('My games & apps','Browse your installed and pinned items.','library'),
+        guideCard('Dashboard Studio','Choose a different console dashboard.','dashboard'),
+        guideCard('Personalization','Themes, backgrounds, accents and layout.','settings'),
+        guideCard('Notifications','Review local system alerts.','notifications'),
+        guideCard('Power options','Sleep or restart this browser shell.','power')
+      ]],
+      notifications:['Notifications','Local notifications created by this ConsoleOS preview.',[
+        '<div class="guide-notice-list">'+(guideNotifications.length?guideNotifications.map((n,i)=>'<article class="guide-notice '+(n.read?'read':'')+'"><div><strong>'+n.title+'</strong><small>'+n.detail+'</small><small>'+n.time+'</small></div><button data-notice-read="'+i+'">'+(n.read?'Read':'Mark read')+'</button></article>').join(''):'<p class="guide-empty">You are all caught up.</p>')+'</div>',
+        guideCard('Clear all notifications','Remove all local notifications.','clear-notifications')
+      ]],
+      friends:['Friends & party','A local friends list for previewing the social menu. No network account or voice service is connected.',[
+        '<div class="guide-status-row"><label for="guideStatus">Your status</label><select id="guideStatus"><option '+(guideStatus==='Online'?'selected':'')+'>Online</option><option '+(guideStatus==='Away'?'selected':'')+'>Away</option><option '+(guideStatus==='Busy'?'selected':'')+'>Busy</option><option '+(guideStatus==='Offline'?'selected':'')+'>Offline</option></select></div>',
+        '<div class="guide-friend-list">'+guideFriends.map((f,i)=>'<div class="guide-friend"><span><i></i><strong>'+f.replace(/[&<>"]/g,'')+'</strong><small>Local demo friend</small></span><button data-friend-remove="'+i+'">Remove</button></div>').join('')+'</div>',
+        '<form class="guide-add-friend" id="guideAddFriend"><input id="guideFriendName" maxlength="20" placeholder="Enter a display name" required><button type="submit">Add friend</button></form>',
+        guideCard('Party','Voice and party chat require a connected service.','party-info')
+      ]],
+      audio:['Audio','Adjust the preview sound level and play a test tone. These controls do not change your device or browser master volume.',[
+        '<div class="guide-audio-control"><label for="guideVolume">Preview volume <strong id="guideVolumeValue">'+guideVolume+'%</strong></label><input id="guideVolume" type="range" min="0" max="100" value="'+guideVolume+'"><button data-guide-action="mute">'+(guideMuted?'Unmute preview':'Mute preview')+'</button><button data-guide-action="test-tone">Play test tone</button></div>',
+        guideCard('Audio settings','Volume and test tone are local to this menu.','audio-info')
+      ]],
+      capture:['Capture & share','Browser-supported capture actions. Actual game capture and background recording require native OS support.',[
+        guideCard('Print / save this screen','Open the browser print dialog; choose a PDF printer if available.','print'),
+        guideCard('Copy system information','Copy ConsoleOS preview version and browser status.','copy-info'),
+        guideCard('Recording','Background game recording is not available in a web page.','recording-info')
+      ]],
+      settings:['Quick settings','Shortcuts into ConsoleOS appearance and dashboard settings.',[
+        guideCard('Personalization','Open themes, accents and backgrounds.','settings'),
+        guideCard('Dashboard Studio','Choose a dashboard layout.','dashboard'),
+        guideCard('Compact layout','Toggle compact dashboard spacing.','toggle-density'),
+        guideCard('Reset personalization','Restore the default navy theme and Xbox One X layout.','reset-prefs')
+      ]],
+      power:['Power','These actions affect this browser prototype only; they cannot power off the Atari VCS.',[
+        guideCard('Sleep console','Show a simulated sleep screen.','sleep'),
+        guideCard('Restart shell','Reload the ConsoleOS preview.','reload'),
+        guideCard('Close menu','Return to the dashboard.','close-menu')
+      ]]
+    };
+    const data=pages[tab]||pages.overview;
+    $('#guideTitle').textContent=data[0];
+    $('#guideDescription').textContent=data[1];
+    $('.guide-item').forEach(b=>b.classList.toggle('active',b.dataset.guide===tab));
+    $('#guideCards').innerHTML=data[2].join('');
+    updateGuideCount();
   }
+  function playGuideTone(){
+    const AudioContext=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContext){toast('Audio test is not supported by this browser');return}
+    try{const ctx=new AudioContext(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=660;gain.gain.value=guideMuted?0:guideVolume/100*.12;osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.22);osc.onended=()=>ctx.close()}catch(e){toast('Could not play the test tone')}
+  }
+  function runGuideAction(action){
+    if(['home','library','dashboard'].includes(action)){page(action);closeGuide();return}
+    if(action==='settings'){page('settings');closeGuide();return}
+    if(action==='clear-notifications'){guideNotifications=[];saveGuideState();renderGuide('notifications');toast('Notifications cleared');return}
+    if(action==='mute'){guideMuted=!guideMuted;saveGuideState();renderGuide('audio');return}
+    if(action==='test-tone'){playGuideTone();return}
+    if(action==='audio-info'){toast('Preview audio controls only');return}
+    if(action==='party-info'||action==='recording-info'){toast('This requires a native system service');return}
+    if(action==='print'){window.print();return}
+    if(action==='copy-info'){
+      const info='kOS ConsoleOS browser prototype\nDashboard: '+(prefs.dashboard||'xbox17')+'\nTheme: '+(prefs.theme||'navy')+'\nOnline: '+(navigator.onLine?'Yes':'No');
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(info).then(()=>toast('System information copied')).catch(()=>toast('Clipboard permission unavailable'));
+      else toast('Clipboard access is unavailable in this browser');
+      return;
+    }
+    if(action==='toggle-density'){prefs.density=prefs.density==='compact'?'comfortable':'compact';apply();renderGuide('settings');toast('Dashboard density updated');return}
+    if(action==='reset-prefs'){$('#resetPrefs').click();renderGuide('settings');return}
+    if(action==='sleep'){closeGuide();showSleepScreen();return}
+    if(action==='reload'){location.reload();return}
+    if(action==='close-menu'){closeGuide();return}
+  }
+  function showSleepScreen(){
+    let screen=$('#guideSleepScreen');
+    if(!screen){screen=document.createElement('div');screen.id='guideSleepScreen';screen.className='guide-sleep-screen';screen.innerHTML='<div><div class="sleep-mark">k</div><h2>Console sleeping</h2><p>This is a simulated sleep state. Your browser session is still running.</p><button id="guideWake">Wake console</button></div>';document.body.appendChild(screen);$('#guideWake').addEventListener('click',()=>screen.remove())}
+  }
+  document.addEventListener('change',e=>{
+    if(e.target.id==='guideStatus'){guideStatus=e.target.value;saveGuideState();toast('Status set to '+guideStatus)}
+    if(e.target.id==='guideVolume'){guideVolume=Number(e.target.value);saveGuideState();$('#guideVolumeValue').textContent=guideVolume+'%'}
+  });
+  document.addEventListener('submit',e=>{
+    if(e.target.id==='guideAddFriend'){e.preventDefault();const input=$('#guideFriendName'),name=input.value.trim();if(name&&!guideFriends.some(f=>f.toLowerCase()===name.toLowerCase())){guideFriends.push(name);saveGuideState();renderGuide('friends');toast(name+' added locally')}else toast('Enter a new display name')}
+  });
+  backdrop.addEventListener('click',e=>{
+    const action=e.target.closest('[data-guide-action]');
+    const read=e.target.closest('[data-notice-read]');
+    const remove=e.target.closest('[data-friend-remove]');
+    if(action){runGuideAction(action.dataset.guideAction);return}
+    if(read){const n=guideNotifications[Number(read.dataset.noticeRead)];if(n)n.read=true;saveGuideState();renderGuide('notifications');return}
+    if(remove){guideFriends.splice(Number(remove.dataset.friendRemove),1);saveGuideState();renderGuide('friends');return}
+  });
+  const guideButton=$('#guideBtn');
+  guideButton.onclick=()=>openGuide();
+  document.addEventListener('click',e=>{
+    if(e.target.closest&&e.target.closest('#guideBtn')){e.preventDefault();openGuide();}
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&backdrop.classList.contains('open')){closeGuide();return}
+    if((e.key==='F1'||(e.key.toLowerCase()==='g'&&e.altKey))&&!backdrop.classList.contains('open')){e.preventDefault();openGuide()}
+  });
+  $('.guide-item').forEach(b=>b.addEventListener('click',()=>renderGuide(b.dataset.guide)));
+  backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGuide()});
+  updateGuideCount();
   const guideButton=$('#guideBtn');
   guideButton.onclick=()=>openGuide();
   // Delegated fallback for browsers that mishandle direct button listeners.
