@@ -62,6 +62,23 @@
     @media(max-width:900px){.layout{grid-template-columns:1fr}.layout aside{height:auto;min-height:0;display:flex;overflow:auto;border-right:0;border-bottom:1px solid #1b3554}.nav-label{display:none}.nav{width:auto;white-space:nowrap}.xbox-dashboard{grid-template-columns:1fr}.xbox-feature{min-height:260px}.xbox-right{grid-template-rows:auto auto}.xbox-tile{min-height:140px}}
     @media(max-width:560px){main{padding:20px 14px}.xbox-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.xbox-pins{grid-template-columns:repeat(2,minmax(0,1fr))}.xbox-wide-tile-row{grid-template-columns:1fr 1fr}.xbox-feature-mark{font-size:110px}.xbox-home-head h1{font-size:25px}}
   </style>
+<style>
+.dashboard-groups h3{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.12em;margin:18px 0 8px}
+.dashboard-tabs button{border-radius:2px}.dashboard-tabs button.active{background:var(--accent);color:#06152b;border-color:var(--accent);box-shadow:0 0 0 2px #ffffff22}
+.dashboard-tabs button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body[data-dashboard="blades"]{--bg:#142b19;--panel:#203b25;--panel2:#315b34;--accent:#8bd34b;--accent2:#b3ed73;--line:#557b45;--wall:linear-gradient(135deg,#122719,#294b28)}
+body[data-dashboard="blades"] .xbox-dashboard{grid-template-columns:1fr}body[data-dashboard="blades"] .xbox-feature{display:none}body[data-dashboard="blades"] .xbox-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}body[data-dashboard="blades"] .xbox-tile{background:#315d36;min-height:150px}
+body[data-dashboard="nxe"]{--bg:#15351c;--panel:#1f4727;--panel2:#32643a;--accent:#9de15a;--accent2:#c0f28b;--line:#527e45;--wall:linear-gradient(135deg,#102d18,#28552b)}body[data-dashboard="nxe"] .xbox-feature{background:linear-gradient(135deg,#397d38,#183e24)}body[data-dashboard="nxe"] .xbox-tile{background:#34733a}
+body[data-dashboard="xbox17"] .xbox-feature{min-height:260px;background:linear-gradient(120deg,#173b68,#15243d)}body[data-dashboard="xbox17"] .xbox-tile{min-height:135px}body[data-dashboard="xbox17"] .xbox-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-dashboard="series"] .xbox-feature{min-height:300px;background:linear-gradient(120deg,#075b75,#102b4b)}body[data-dashboard="series"] .xbox-tile{border-radius:5px;background:#153d59}body[data-dashboard="series"] .xbox-pin{border-radius:5px}
+body[data-dashboard="ps3"]{--bg:#071a35;--panel:#102b50;--panel2:#194273;--accent:#50a9f4;--wall:linear-gradient(135deg,#06142b,#123c68)}body[data-dashboard="ps3"] .xbox-dashboard{grid-template-columns:1fr}body[data-dashboard="ps3"] .xbox-feature{min-height:125px;background:linear-gradient(90deg,#143e70,#081b36)}body[data-dashboard="ps3"] .xbox-feature-mark{display:none}body[data-dashboard="ps3"] .xbox-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}body[data-dashboard="ps3"] .xbox-tile{min-height:105px;background:#183e69}
+body[data-dashboard="ps4"]{--bg:#071a37;--panel:#102b53;--panel2:#1b467c;--accent:#3a9cff;--wall:linear-gradient(135deg,#06132b,#173f70)}body[data-dashboard="ps4"] .xbox-feature{background:linear-gradient(120deg,#174c86,#10213e)}body[data-dashboard="ps4"] .xbox-tile{background:#163b69;border-radius:3px}
+body[data-dashboard="ps5"]{--bg:#101522;--panel:#1b2333;--panel2:#29354a;--accent:#c9d9f1;--wall:linear-gradient(135deg,#0b101b,#222d42)}body[data-dashboard="ps5"] .xbox-feature{background:linear-gradient(120deg,#34445d,#182438);border-radius:14px}body[data-dashboard="ps5"] .xbox-tile{background:#26364c;border-radius:10px}
+body[data-dashboard="switch"]{--bg:#e9edf2;--panel:#fff;--panel2:#dbe3eb;--text:#182333;--muted:#526174;--accent:#e60012;--accent2:#00a9d6;--line:#c4ced9;--wall:linear-gradient(135deg,#e9edf2,#cfd9e4)}
+body[data-dashboard="switch"] .topbar,body[data-dashboard="switch"] aside{background:#f8fafc;border-color:#c4ced9}body[data-dashboard="switch"] .nav{color:#25354a}body[data-dashboard="switch"] .nav.active{background:#dce6f0;color:#13253b}body[data-dashboard="switch"] .xbox-feature{background:linear-gradient(120deg,#e60012,#bf0010);color:white}body[data-dashboard="switch"] .xbox-feature-copy small{color:#fff}body[data-dashboard="switch"] .xbox-tile,body[data-dashboard="switch"] .xbox-wide-tile,body[data-dashboard="switch"] .xbox-pin{background:#fff;color:#1b2b40;border:1px solid #c4ced9;border-radius:12px}body[data-dashboard="switch"] .xbox-wide-tile small{color:#526174}body[data-dashboard="switch"] .xbox-feature-mark{color:#fff}
+body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#30245f,#102b4b)}
+@media(max-width:900px){body[data-dashboard="blades"] .xbox-tile-grid,body[data-dashboard="ps3"] .xbox-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -106,7 +123,13 @@
       </section>
       <section id="libraryPage" class="panel"><h2>Game library</h2><p>Your games will live here. This prototype uses sample entries; no games are installed or launched.</p><div class="tiles"><button class="tile" data-app="Game One"><span class="tile-icon">✦</span><span><strong>Game One</strong><small>Sample library item</small></span></button><button class="tile" data-app="Game Two"><span class="tile-icon">◈</span><span><strong>Game Two</strong><small>Sample library item</small></span></button><button class="tile" data-app="Add a game"><span class="tile-icon">＋</span><span><strong>Add a game</strong><small>Library integration planned</small></span></button></div></section>
       <section id="storePage" class="panel"><h2>Discover</h2><p>A future home for game discovery, community dashboards, themes and add-ons. No store connection is active in this prototype.</p><div class="chips"><span class="chip">Community dashboards</span><span class="chip">Themes</span><span class="chip">Backgrounds</span><span class="chip">Extensions</span></div></section>
-      <section id="dashboardPage" class="panel"><h2>Dashboard studio</h2><p>Switch the shell layout. These are original, simplified interpretations—not copied proprietary interface assets.</p><div class="dashboard-tabs"><button data-dashboard="modern" class="active">Xbox One 2013–15</button><button data-dashboard="nxe">NXE-inspired</button><button data-dashboard="custom">My Dashboard</button></div><div id="dashPreview" class="quick"><h3>Xbox One 2013–15</h3><p>Original Xbox One-era tile dashboard with a left navigation rail, featured content and pinned tiles.</p></div><div class="nxe-strip" id="nxePreview"><span>My Xbox</span><span>Game Library</span><span>Media</span><span>Friends</span></div><div class="ps-grid" id="psPreview"><div>Games</div><div>Media</div><div>Explore</div></div><div style="margin-top:16px"><button class="primary" id="applyDashboard">Use this dashboard</button></div></section>
+      <section id="dashboardPage" class="panel"><h2>Dashboard studio</h2><p>Choose a console generation. Select a layout to preview it, then press Use this dashboard to apply it to Home.</p><div class="dashboard-groups">
+<h3>Xbox</h3><div class="dashboard-tabs"><button data-dashboard="blades">Xbox 360 Blades</button><button data-dashboard="nxe">Xbox 360 NXE</button><button data-dashboard="modern" class="active">Xbox One 2013–15</button><button data-dashboard="xbox17">Xbox One 2017+</button><button data-dashboard="series">Xbox Series X|S</button></div>
+<h3>PlayStation</h3><div class="dashboard-tabs"><button data-dashboard="ps3">PS3 XMB</button><button data-dashboard="ps4">PS4</button><button data-dashboard="ps5">PS5</button></div>
+<h3>Nintendo</h3><div class="dashboard-tabs"><button data-dashboard="switch">Switch HOME</button></div>
+<h3>Custom</h3><div class="dashboard-tabs"><button data-dashboard="custom">My Dashboard</button></div></div>
+<div id="dashPreview" class="quick" aria-live="polite"><h3>Xbox One 2013–15</h3><p>Original Xbox One-era home: featured content, a tile grid and pinned items.</p></div>
+<div style="margin-top:16px"><button class="primary" id="applyDashboard">Use this dashboard</button></div></section>
       <section id="settingsPage" class="panel"><h2>Make it yours.</h2><p>Theme and accent choices apply immediately and are saved in this browser.</p><div class="settings-grid">
         <div class="setting"><label for="themeSelect">Theme</label><select id="themeSelect"><option value="navy">kOS Navy</option><option value="dark">Midnight</option><option value="light">Light</option><option value="pride">Pride Spectrum</option><option value="bi">Bisexual Pride</option><option value="trans">Trans Pride</option><option value="pan">Pan Pride</option><option value="nonbinary">Non-binary Pride</option></select></div>
         <div class="setting"><label>Accent color</label><div class="swatches" id="swatches"><button class="swatch" data-color="#4b9dff" style="background:#4b9dff" aria-label="Blue"></button><button class="swatch" data-color="#a78bfa" style="background:#a78bfa" aria-label="Purple"></button><button class="swatch" data-color="#39c6a3" style="background:#39c6a3" aria-label="Teal"></button><button class="swatch" data-color="#f0a34a" style="background:#f0a34a" aria-label="Amber"></button><button class="swatch" data-color="#f16f9b" style="background:#f16f9b" aria-label="Pink"></button><button class="swatch" data-color="#e45b65" style="background:#e45b65" aria-label="Red"></button></div></div>
@@ -134,7 +157,8 @@
   const accents=['#4b9dff','#a78bfa','#39c6a3','#f0a34a','#f16f9b','#e45b65'];
   let prefs={theme:'navy',accent:'#4b9dff',wall:'aurora',density:'comfortable',dashboard:'modern'};
   try{prefs={...prefs,...JSON.parse(localStorage.getItem('kos-console-prefs')||'{}')}}catch(e){}
-  if(prefs.dashboard==='ps')prefs.dashboard='modern';
+  const dashboardNames={blades:'Xbox 360 Blades',nxe:'Xbox 360 NXE',modern:'Xbox One 2013–15',xbox17:'Xbox One 2017+',series:'Xbox Series X|S',ps3:'PS3 XMB',ps4:'PS4',ps5:'PS5',switch:'Nintendo Switch HOME',custom:'My Dashboard'};
+  if(!dashboardNames[prefs.dashboard])prefs.dashboard='modern';
   const save=()=>{try{localStorage.setItem('kos-console-prefs',JSON.stringify(prefs))}catch(e){}};
   const toast=msg=>{const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2200)};
   function apply(){
@@ -145,10 +169,10 @@
     $('#themeSelect').value=prefs.theme;$('#wallSelect').value=prefs.wall;$('#densitySelect').value=prefs.density;
     $$('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===prefs.accent)));
     $('.tiles').style.gap=prefs.density==='compact'?'8px':'14px';
-    $$('.dashboard-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.dashboard===prefs.dashboard));
-    $('#nxePreview').style.display=prefs.dashboard==='nxe'?'flex':'none';$('#psPreview').style.display='none';
-    $('#dashPreview').style.display=prefs.dashboard==='nxe'?'none':'block';
-    $('#dashPreview').innerHTML=prefs.dashboard==='custom'?'<h3>My Dashboard</h3><p>Your custom dashboard slot is ready. Community dashboard imports will be added in a later milestone.</p>': '<h3>Xbox One 2013–15</h3><p>Original Xbox One-era tile dashboard with a left navigation rail, featured content and pinned tiles.</p>';
+    $('.dashboard-tabs button').forEach(b=>{const active=b.dataset.dashboard===prefs.dashboard;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+    document.body.dataset.dashboard=prefs.dashboard;
+    const descriptions={blades:'Xbox 360 Blades-inspired horizontal category navigation and compact content panels.',nxe:'Xbox 360 New Xbox Experience-inspired green tile dashboard.',modern:'Original Xbox One 2013–15 home: featured content, a tile grid and pinned items.',xbox17:'Xbox One 2017+ Fluent-era home with content rows and a denser tile layout.',series:'Xbox Series X|S-inspired home with a personalized content feed and grouped game tiles.',ps3:'PlayStation 3 XMB-inspired horizontal category bar and vertical item list.',ps4:'PlayStation 4-inspired dark blue home with a horizontal row of large game tiles.',ps5:'PlayStation 5-inspired home with large media/game cards and a clean control strip.',switch:'Nintendo Switch HOME-inspired bright, simple row of game icons and system controls.',custom:'Your custom dashboard slot is ready. Community dashboard imports can be added later.'};
+    $('#dashPreview').innerHTML='<h3>'+dashboardNames[prefs.dashboard]+'</h3><p>'+descriptions[prefs.dashboard]+'</p>';
     save();
   }
   function page(name){$$('main>section').forEach(s=>s.classList.remove('open'));$('#homePage').style.display=name==='home'?'block':'none';if(name!=='home')$('#'+name+'Page').classList.add('open');$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
@@ -160,8 +184,8 @@
   $('#wallSelect').addEventListener('change',e=>{prefs.wall=e.target.value;apply();toast('Background changed')});
   $('#densitySelect').addEventListener('change',e=>{prefs.density=e.target.value;apply();toast('Layout updated')});
   $$('.swatch').forEach(b=>b.addEventListener('click',()=>{prefs.accent=b.dataset.color;apply();toast('Accent updated')}));
-  $$('.dashboard-tabs button').forEach(b=>b.addEventListener('click',()=>{prefs.dashboard=b.dataset.dashboard;apply()}));
-  $('#applyDashboard').addEventListener('click',()=>toast('Dashboard selected: '+prefs.dashboard));
+  $('.dashboard-tabs button').forEach(b=>b.addEventListener('click',()=>{prefs.dashboard=b.dataset.dashboard;apply();toast(dashboardNames[prefs.dashboard]+' preview selected')}));
+  $('#applyDashboard').addEventListener('click',()=>{apply();page('home');toast(dashboardNames[prefs.dashboard]+' applied to Home')});
   $('#resetPrefs').addEventListener('click',()=>{prefs={theme:'navy',accent:accents[0],wall:'aurora',density:'comfortable',dashboard:'modern'};apply();toast('Personalization reset')});
   $('#profileBtn').addEventListener('click',()=>toast('Profile system is planned for a later milestone'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){page('home')}});
