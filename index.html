@@ -214,14 +214,14 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
     $('#themeSelect').value=prefs.theme;$('#wallSelect').value=prefs.wall;$('#densitySelect').value=prefs.density;
     $$('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===prefs.accent)));
     $('.tiles').style.gap=prefs.density==='compact'?'8px':'14px';
-    $('.dashboard-tabs button').forEach(b=>{const active=b.dataset.dashboard===prefs.dashboard;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+    $$('.dashboard-tabs button').forEach(b=>{const active=b.dataset.dashboard===prefs.dashboard;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
     document.body.dataset.dashboard=prefs.dashboard;
     const descriptions={blades:'Xbox 360 Blades-inspired horizontal category navigation and compact content panels.',nxe:'Xbox 360 New Xbox Experience-inspired green tile dashboard.',modern:'Original Xbox One 2013–15 home: featured content, a tile grid and pinned items.',xbox17:'Xbox One 2017+ Fluent-era home with content rows and a denser tile layout.',series:'Xbox Series X|S-inspired home with a personalized content feed and grouped game tiles.',ps3:'PlayStation 3 XMB-inspired horizontal category bar and vertical item list.',ps4:'PlayStation 4-inspired dark blue home with a horizontal row of large game tiles.',ps5:'PlayStation 5-inspired home with large media/game cards and a clean control strip.',switch:'Nintendo Switch HOME-inspired bright, simple row of game icons and system controls.',custom:'Your custom dashboard slot is ready. Community dashboard imports can be added later.'};
     $('#dashPreview').innerHTML='<h3>'+dashboardNames[prefs.dashboard]+'</h3><p>'+descriptions[prefs.dashboard]+'</p>';
     save();
   }
-  function page(name){$$('main>section').forEach(s=>s.classList.remove('open'));$('#homePage').style.display=name==='home'?'block':'none';if(name!=='home')$('#'+name+'Page').classList.add('open');$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
-  $('.nav').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+  function page(name){$$('main>section').forEach(s=>s.classList.remove('open'));$('#homePage').style.display=name==='home'?'block':'none';if(name!=='home')$('#'+name+'Page').classList.add('open');$$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
+  $$('.nav').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
   $$('[data-page]:not(.nav)').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
   $$('[data-action]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.action==='library'?'library':'settings')));
   $$('[data-app]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.app+' · launch integration planned')));
@@ -229,7 +229,7 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
   $('#wallSelect').addEventListener('change',e=>{prefs.wall=e.target.value;apply();toast('Background changed')});
   $('#densitySelect').addEventListener('change',e=>{prefs.density=e.target.value;apply();toast('Layout updated')});
   $$('.swatch').forEach(b=>b.addEventListener('click',()=>{prefs.accent=b.dataset.color;apply();toast('Accent updated')}));
-  $('.dashboard-tabs button').forEach(b=>b.addEventListener('click',()=>{prefs.dashboard=b.dataset.dashboard;apply();toast(dashboardNames[prefs.dashboard]+' preview selected')}));
+  $$('.dashboard-tabs button').forEach(b=>b.addEventListener('click',()=>{prefs.dashboard=b.dataset.dashboard;apply();toast(dashboardNames[prefs.dashboard]+' preview selected')}));
   $('#applyDashboard').addEventListener('click',()=>{apply();page('home');toast(dashboardNames[prefs.dashboard]+' applied to Home')});
   $('#resetPrefs').addEventListener('click',()=>{prefs={theme:'navy',accent:accents[0],wall:'aurora',density:'comfortable',dashboard:'modern'};apply();toast('Personalization reset')});
   $('#profileBtn').addEventListener('click',()=>toast('Profile system is planned for a later milestone'));
@@ -248,9 +248,9 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
   function renderGuide(tab){
     const data=guideData[tab]||guideData.overview;
     $('#guideTitle').textContent=data.title;$('#guideDescription').textContent=data.desc;
-    $('.guide-item').forEach(b=>b.classList.toggle('active',b.dataset.guide===tab));
+    $$('.guide-item').forEach(b=>b.classList.toggle('active',b.dataset.guide===tab));
     $('#guideCards').innerHTML=data.cards.map(([title,desc,action])=>'<button class="guide-card" data-guide-action="'+action+'"><strong>'+title+'</strong><small>'+desc+'</small></button>').join('');
-    $('#guideCards [data-guide-action]').forEach(b=>b.addEventListener('click',()=>{
+    $$('#guideCards [data-guide-action]').forEach(b=>b.addEventListener('click',()=>{
       const action=b.dataset.guideAction;
       if(['home','library','dashboard','settings'].includes(action)){page(action);closeGuide();return}
       if(action==='reload'){location.reload();return}
@@ -259,7 +259,7 @@ body[data-dashboard="custom"] .xbox-feature{background:linear-gradient(145deg,#3
   }
   $('#guideBtn').addEventListener('click',()=>openGuide());
   $('#closeGuide').addEventListener('click',closeGuide);
-  $('.guide-item').forEach(b=>b.addEventListener('click',()=>renderGuide(b.dataset.guide)));
+  $$('.guide-item').forEach(b=>b.addEventListener('click',()=>renderGuide(b.dataset.guide)));
   backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGuide()});
 
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(backdrop.classList.contains('open'))closeGuide();else page('home')}if((e.key==='F1'||(e.key==='g'&&e.altKey))&&!backdrop.classList.contains('open')){e.preventDefault();openGuide()}});
