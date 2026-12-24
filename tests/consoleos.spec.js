@@ -69,6 +69,14 @@ test("Guide opens, switches tabs, closes with Escape and restores focus", async 
   await expect(trigger).toBeFocused();
 });
 
+test("Guide credits tab acknowledges both Xenia reference projects", async ({ page }) => {
+  await page.locator("#guideButton").click();
+  await page.locator('.guide-tab[data-guide-tab="credits"]').click();
+  await expect(page.getByRole("heading", { name: "Credits" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View Xenia Dashboard on GitHub" })).toHaveAttribute("href", "https://github.com/ALHROOBIX/Xenia-Dashboard");
+  await expect(page.getByRole("link", { name: "View Blades 2005 Theme on GitHub" })).toHaveAttribute("href", "https://github.com/ALHROOBIX/Blades-2005-Theme-for-Xenia-Dashboard");
+});
+
 test("D shortcut opens Guide and close button works", async ({ page }) => {
   await page.keyboard.press("d");
   await expect(page.locator("#guideBackdrop")).toHaveClass(/open/);
