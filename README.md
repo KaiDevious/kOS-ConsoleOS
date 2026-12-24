@@ -1,58 +1,79 @@
 # kOS-ConsoleOS
 
-A modular kOS gaming environment with a console-inspired shell and an optional full desktop mode.
+A modular kOS console-style shell and dashboard playground. The current deliverable is a browser prototype designed to work with keyboard and mouse, including the built-in browser on Atari VCS.
 
-## Try the first shell prototype
+## Try the preview
 
-[**Launch the browser preview**](https://htmlpreview.github.io/?https://raw.githubusercontent.com/KaiDevious/kOS-ConsoleOS/feature/consoleos-shell-prototype/index.html)
+[**Open the ConsoleOS browser preview**](https://raw.githack.com/KaiDevious/kOS-ConsoleOS/feature/consoleos-shell-prototype/index.html)
 
-The prototype is a single self-contained HTML file. It runs in a modern browser and does not require an install, build step, or external libraries. It is an interactive UI prototype—not a native operating system, game launcher, store, or online service.
+The site is static HTML, CSS and JavaScript. It requires no account, build step, external library, terminal or local download to use.
 
-### Prototype controls
+## What works in the browser preview
 
-- Use the left navigation to switch between Home, Library, Discover, Dashboards, and Personalize.
-- Open **Dashboards** to switch between Xbox 360 Blades, NXE, Xbox One, later Xbox, PlayStation, Switch, and custom dashboard previews.
-- The Blades option now has five interactive category blades, keyboard navigation, category panels, and a Blades-styled ConsoleOS Guide.
-- Open **Personalize** to change the theme, accent color, background, and density.
-- Settings are saved locally in your browser using local storage.
-- Keyboard navigation works with Tab / Shift+Tab and Enter; mouse interaction is supported.
+- Five main areas: Home, My games & apps, Discover, Dashboard Studio and Appearance.
+- Ten distinct dashboard compositions: Xbox 360 Blades, Xbox 360 NXE, Xbox One 2013–15, Xbox One X 2017+, Xbox Series X|S, PS3 XMB, PS4, PS5, Nintendo Switch HOME and a custom layout slot.
+- Four official kOS theme families: Dark, Light, Lamplight and Liquid Glass. kOS Navy is the default branded preset.
+- Community pride themes: Pride Spectrum, Bisexual Pride, Trans Pride, Pan Pride and Non-binary Pride.
+- Custom accent colors, background presets and comfortable/compact density.
+- Local persistence for preferences, Guide notifications, friends, status and preview audio settings.
+- A Guide overlay with keyboard shortcuts, focus handling and a simulated sleep/wake sequence.
+- Keyboard and mouse navigation, visible focus states, reduced-motion support and responsive layouts.
+
+## Controls
+
+- **D** or the **D MENU** button: open the Console Guide.
+- **Esc**: close the Guide or wake the simulated sleep screen.
+- **F1**: open the Guide.
+- **Arrow keys**: move through the dashboard; in Blades mode, left/right changes blades.
+- **Tab / Shift+Tab** and **Enter**: standard accessible navigation.
+- Mouse: click navigation, dashboard cards and settings.
+
+## Test the site
+
+The repository includes Playwright browser regression tests for:
+- all themes and accent/background preferences
+- all ten dashboard choices
+- theme/dashboard combinations
+- Guide open/close, keyboard shortcuts and viewport bounds
+- Blades navigation
+- local friends and sleep/wake behavior
+- small-screen horizontal overflow
+
+Run locally with Node.js:
+
+```sh
+npm install
+npx playwright install chromium
+npm test
+```
+
+Every push to `feature/consoleos-shell-prototype` runs the browser tests before GitHub Pages deployment.
+
+## What is not connected yet
+
+This is a UI prototype, not a native operating system. Game/app tiles are sample interactions. There is no native game launching, real game library scanning, online store, Xbox/PlayStation/Nintendo account integration, network friends service, voice chat, game capture, system master-volume control, or hardware power management. The sleep screen is simulated.
 
 ## Product direction
 
-The shell is keyboard-and-mouse-first while retaining full controller support as a core design goal. The visual direction combines the spacious feel of Xbox One with the card-and-content presentation of PS5, using kOS navy blue as the default identity.
+ConsoleOS is intended to become a Linux-based gaming environment with a console-style shell and optional desktop mode. The browser prototype is a design and interaction testbed; it is not an installable image and does not establish hardware or game compatibility.
 
-Custom dashboards, community layouts, backgrounds, theme packs, and shell components should be modular and independently replaceable. Official kOS theme families and ecosystem integration will be aligned with the shared design system where appropriate.
-
-## Initial development milestones
-
-1. Build the runnable browser shell prototype.
-2. Add switchable dashboard layouts and a dashboard customization system.
-3. Add themes, pride themes, accent colors, and background selection.
-4. Define a modular extension format for dashboards, themes, and shell components.
-5. Begin the native Linux shell foundation, hardware support, and Gaming/Desktop modes.
-
-## Native OS direction
-
-The eventual platform is a Linux-based gaming environment with a console-style shell and optional desktop mode. Hardware qualification, driver support, game compatibility, update/rollback, storage, and recovery must be validated before an installable image is advertised.
-
-## Compatibility caveat
-
-Do not promise that all PC games, anti-cheat systems, launchers, peripherals, or suspend/resume configurations will work. Compatibility depends on hardware, drivers, runtime, game licensing, and vendor support.
-
-## Reference hardware proposal
-
-The current proposed baseline is an AM5 desktop with Ryzen 7 8700G / Radeon 780M, 32 GB dual-channel DDR5, and 1 TB NVMe. It has not been acquired or qualified.
+The shell is keyboard-and-mouse-first for the current browser target. A future native Gaming Mode should add complete controller navigation without removing keyboard, mouse, accessibility or focus support.
 
 ## Shared foundations
 
 - [kOS-Core](https://github.com/KaiDevious/kOS-Core)
 - [kOS-Connect](https://github.com/KaiDevious/kOS-Connect)
 - [kOS-Design](https://github.com/KaiDevious/kOS-Design)
-- [kOS Desktop](https://github.com/KaiDevious/kOS) (read-only reference; no changes made)
+- [kOS Desktop](https://github.com/KaiDevious/kOS) — read-only reference; no changes made
+
+## Blades reference and licensing
+
+The independently authored Blades interface is informed by the publicly described feature model of [DashX360 by ZivvoZ](https://github.com/ZivvoZ/dashx360). No DashX360 source code or original Xbox dashboard assets are bundled. See [the port notes](docs/dashx360-port-notes.md).
+
+## Reference hardware proposal
+
+The proposed baseline is an AM5 desktop with Ryzen 7 8700G / Radeon 780M, 32 GB dual-channel DDR5 and 1 TB NVMe. It has not been acquired or qualified.
 
 ## License
 
-GPL-3.0-or-later for original covered project code. Upstream Linux, KDE, drivers, game runtimes, and third-party components retain their own licenses.
-## Blades dashboard reference
-
-The independently authored browser Blades view is informed by the feature design of [DashX360 by ZivvoZ](https://github.com/ZivvoZ/dashx360). No DashX360 source files or original Xbox assets are bundled. See [the port notes](docs/dashx360-port-notes.md) for attribution, licensing boundaries, and implementation details.
+GPL-3.0-or-later for original covered project code. Upstream Linux, KDE, drivers, game runtimes and third-party components retain their own licenses.
