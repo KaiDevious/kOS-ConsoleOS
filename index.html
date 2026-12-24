@@ -537,7 +537,9 @@ body[data-dashboard="xbox17"] .console-ribbon{background:#071a30}
   document.addEventListener('submit',e=>{
     if(e.target.id==='guideAddFriend'){e.preventDefault();const input=$('#guideFriendName'),name=input.value.trim();if(name&&!guideFriends.some(f=>f.toLowerCase()===name.toLowerCase())){guideFriends.push(name);saveGuideState();renderGuide('friends');toast(name+' added locally')}else toast('Enter a new display name')}
   });
+  $('#closeGuide').addEventListener('click',e=>{e.preventDefault();closeGuide()});
   backdrop.addEventListener('click',e=>{
+    if(e.target===backdrop){closeGuide();return}
     const action=e.target.closest('[data-guide-action]');
     const read=e.target.closest('[data-notice-read]');
     const remove=e.target.closest('[data-friend-remove]');
